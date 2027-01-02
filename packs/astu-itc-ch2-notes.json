@@ -1,7 +1,7 @@
 {
  "id": "astu-itc-ch2-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 2 Notes: cs1robots",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
@@ -165,6 +165,51 @@
     {
      "t": "example",
      "x": "def jump_one_hurdle():\n    hubo.turn_left()\n    hubo.move()\n    turn_right()\n    hubo.move()\n    turn_right()\n    hubo.move()\n    hubo.turn_left()\n\nwhile not hubo.on_beeper():\n    if hubo.front_is_clear():\n        hubo.move()\n    else:\n        jump_one_hurdle()"
+    },
+    {
+     "t": "p",
+     "x": "How Hubo jumps, starting just before a hurdle and facing east:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Command",
+       "Where Hubo is going"
+      ],
+      [
+       "turn_left()",
+       "Faces north"
+      ],
+      [
+       "move()",
+       "Steps up"
+      ],
+      [
+       "turn_right()",
+       "Faces east"
+      ],
+      [
+       "move()",
+       "Steps over the hurdle"
+      ],
+      [
+       "turn_right()",
+       "Faces south"
+      ],
+      [
+       "move()",
+       "Steps down"
+      ],
+      [
+       "turn_left()",
+       "Faces east again"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The main loop asks one question at a time: am I at the beeper? If not, is the way clear? If it is, walk; if not, jump."
     }
    ]
   },
@@ -178,6 +223,22 @@
     {
      "t": "example",
      "x": "def mark_start_and_move():\n    hubo.drop_beeper()\n    while not hubo.front_is_clear():\n        hubo.turn_left()\n    hubo.move()\n\ndef follow_right_wall():\n    if hubo.right_is_clear():\n        turn_right()\n        hubo.move()\n    elif hubo.front_is_clear():\n        hubo.move()\n    else:\n        hubo.turn_left()\n\nmark_start_and_move()\nwhile not hubo.on_beeper():\n    follow_right_wall()"
+    },
+    {
+     "t": "p",
+     "x": "The idea: imagine walking through a dark room with your right hand on the wall. On every round, Hubo checks in this order:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Is my right side open? The wall has turned away, so turn right and step to stay next to it.",
+      "Otherwise, is the front open? Walk straight along the wall.",
+      "Otherwise both are blocked, so turn left. The next round checks again."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The dropped beeper is like a stone left at the start: finding it again means the trip is complete."
     },
     {
      "t": "p",

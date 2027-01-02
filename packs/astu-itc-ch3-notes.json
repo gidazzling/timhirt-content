@@ -1,7 +1,7 @@
 {
  "id": "astu-itc-ch3-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 3 Notes: Collections and files",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
@@ -76,6 +76,49 @@
     {
      "t": "example",
      "x": "s = \"abcdefg\"\nprint(s[0], s[-1])    # a g\nprint(s[1:3])         # bc\nprint(s[:3], s[3:])   # abc defg\nprint(s[::-1])        # gfedcba"
+    },
+    {
+     "t": "p",
+     "x": "See the positions. Each letter has a number from the front and one from the back:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Letter",
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "f",
+       "g"
+      ],
+      [
+       "From the front",
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      [
+       "From the back",
+       "-7",
+       "-6",
+       "-5",
+       "-4",
+       "-3",
+       "-2",
+       "-1"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "s[1:3] starts at position 1 and stops before 3, so it takes b and c. Leaving out a number means “from the start” or “to the end”."
     }
    ]
   },
@@ -107,6 +150,43 @@
     {
      "t": "example",
      "x": "golds = [46, 38, 29]\ngolds.append(24)        # add at the end\ngolds.insert(0, 50)     # add at a position\ngolds.remove(38)        # remove the first 38\nlast = golds.pop()      # remove and return the last\nprint(len(golds), sum(golds), max(golds))\nsquares = [n * n for n in range(5)]   # list comprehension"
+    },
+    {
+     "t": "p",
+     "x": "Watch the list change:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Line",
+       "The list is now"
+      ],
+      [
+       "golds = [46, 38, 29]",
+       "[46, 38, 29]"
+      ],
+      [
+       "append(24)",
+       "[46, 38, 29, 24]"
+      ],
+      [
+       "insert(0, 50)",
+       "[50, 46, 38, 29, 24]"
+      ],
+      [
+       "remove(38)",
+       "[50, 46, 29, 24]"
+      ],
+      [
+       "pop()",
+       "[50, 46, 29], and last is 24"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "So the print line shows 3 125 50: three items, their total, and the largest."
     },
     {
      "t": "p",
@@ -144,6 +224,18 @@
     },
     {
      "t": "p",
+     "x": "How the letter counter works. The dictionary count starts empty. For each letter, count.get(c, 0) means “the count so far, or 0 if this letter is new”. Then 1 is added."
+    },
+    {
+     "t": "p",
+     "x": "For \"maintain\", the result is m: 1, a: 2, i: 2, n: 2, t: 1."
+    },
+    {
+     "t": "p",
+     "x": "The second loop turns this around, so that each count leads to the list of letters that appeared that many times."
+    },
+    {
+     "t": "p",
      "x": "Dictionary keys must be immutable, such as strings, numbers or tuples of these."
     }
    ]
@@ -158,6 +250,24 @@
     {
      "t": "example",
      "x": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Hana,91\\n\")\n    f.write(\"Bekele,78\\n\")\n\nwith open(\"scores.txt\", \"r\") as f:\n    for line in f:\n        name, score = line.strip().split(\",\")\n        print(f\"{name:<10}{int(score):>4}\")"
+    },
+    {
+     "t": "p",
+     "x": "Reading a line from a file:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "The line arrives as \"Hana,91n\". The n is the invisible end of line.",
+      "strip() removes it, giving \"Hana,91\".",
+      "split(\",\") cuts at the comma, giving [\"Hana\", \"91\"].",
+      "name, score = ... puts each part in its own variable.",
+      "score is still text, so int(score) turns it into a number."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Be careful: mode \"w\" erases the old contents of the file."
     },
     {
      "t": "p",

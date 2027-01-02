@@ -1,7 +1,7 @@
 {
  "id": "astu-itc-ch7-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 7 Notes: Errors, modules, classes and data",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
@@ -25,6 +25,23 @@
     {
      "t": "example",
      "x": "def read_int(prompt):\n    while True:\n        try:\n            return int(input(prompt))\n        except ValueError:\n            print(\"Please type a whole number.\")\n\ntry:\n    with open(\"stock.txt\") as f:\n        text = f.read()\nexcept FileNotFoundError:\n    text = \"\"\nfinally:\n    print(\"done\")          # runs either way"
+    },
+    {
+     "t": "p",
+     "x": "If the user types ten:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Python enters try and runs int(\"ten\").",
+      "That fails with ValueError, so Python jumps to except.",
+      "The message is printed.",
+      "while True goes round again and asks once more."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "If the user types 10, the conversion works and return leaves the function, which also ends the loop."
     },
     {
      "t": "p",
@@ -55,6 +72,23 @@
     {
      "t": "example",
      "x": "class Student:\n    def __init__(self, name, score=0):   # runs when an object is created\n        self.name = name\n        self.score = score\n\n    def passed(self):\n        return self.score >= 50\n\n    def __str__(self):\n        return f\"{self.name}: {self.score}\"\n\ns = Student(\"Hana\", 91)\nprint(s, s.passed())          # Hana: 91 True"
+    },
+    {
+     "t": "p",
+     "x": "What happens at s = Student(\"Hana\", 91):"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Python creates a new, empty student object.",
+      "It runs __init__, with self meaning that new object.",
+      "self.name = name stores \"Hana\" inside the object, and the score is stored the same way.",
+      "The name s now refers to the object."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "When you call s.passed(), Python passes s in as self, so you do not write it yourself."
     },
     {
      "t": "p",

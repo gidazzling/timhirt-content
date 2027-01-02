@@ -1,7 +1,7 @@
 {
  "id": "astu-itc-ch5-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 5 Notes: Images with cs1media",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
@@ -38,6 +38,18 @@
     {
      "t": "example",
      "x": "def luma(p):\n    r, g, b = p\n    return int(0.213 * r + 0.715 * g + 0.072 * b)   # perceived brightness\n\ndef black_white(img, threshold):\n    w, h = img.size()\n    for y in range(h):\n        for x in range(w):\n            if luma(img.get(x, y)) > threshold:\n                img.set(x, y, (255, 255, 255))\n            else:\n                img.set(x, y, (0, 0, 0))"
+    },
+    {
+     "t": "p",
+     "x": "How the two loops move. The outer loop picks a row y. The inner loop then walks across every x in that row. Then the next row starts, like reading a page."
+    },
+    {
+     "t": "p",
+     "x": "One pixel worked out: for pure red (255, 0, 0), the luma is int(0.213 * 255) = 54. With a threshold of 128, 54 is not greater, so the pixel becomes black."
+    },
+    {
+     "t": "p",
+     "x": "Green has the largest weight because our eyes see it as the brightest."
     },
     {
      "t": "p",

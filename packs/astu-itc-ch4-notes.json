@@ -1,7 +1,7 @@
 {
  "id": "astu-itc-ch4-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 4 Notes: Objects and graphics",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
@@ -95,6 +95,14 @@
     {
      "t": "example",
      "x": "grass = Rectangle(300, 80, Point(150, 160))\ngrass.setFillColor(\"green\")\ngrass.setDepth(75)                # behind everything else\npaper.add(grass)\n\nfacade = Square(60, Point(140, 130))\nfacade.setFillColor(\"white\")\npaper.add(facade)\n\nroof = Polygon(Point(105, 105), Point(175, 105), Point(140, 70))\nroof.setFillColor(\"red\")\nroof.setDepth(30)                 # in front of the facade\npaper.add(roof)\n\ntree = Polygon(Point(50, 80), Point(30, 140), Point(70, 140))\ntree.setFillColor(\"darkGreen\")\npaper.add(tree)\n\ntree2 = tree.clone()\ntree2.move(180, 10)\npaper.add(tree2)"
+    },
+    {
+     "t": "p",
+     "x": "Where do the numbers come from? The facade is a square of size 60 centred at (140, 130). Half of 60 is 30, so it reaches from x = 110 to 170 and from y = 100 to 160. The roof’s bottom corners at y = 105 sit just over the top of the wall, and they stick out 5 on each side. The roof’s tip is at y = 70, which is higher on the screen because smaller y is higher."
+    },
+    {
+     "t": "p",
+     "x": "Tip: sketch your picture on squared paper first, then read the points from the sketch."
     }
    ]
   },

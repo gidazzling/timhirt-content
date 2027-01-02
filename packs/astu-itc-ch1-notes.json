@@ -1,127 +1,264 @@
 {
  "id": "astu-itc-ch1-notes",
  "kind": "notes",
- "version": 1,
+ "version": 2,
  "title": "Introduction to Computing · Ch 1 Notes: Getting started, fundamentals, control flow and functions",
  "subject": "Introduction to Computing",
  "category": "ASTU · Introduction to Computing",
  "chapters": [
   {
-   "title": "1.1 Programs and algorithms",
+   "title": "1.1 Overview",
    "blocks": [
     {
      "t": "p",
-     "x": "A computer does exactly what you tell it. An algorithm is the method for solving a problem; a program is that method written in a language such as Python."
+     "x": "Programming means writing exact instructions that solve a problem. An algorithm is the method, and a program is that method written in a language such as Python. These notes use Python 3."
     },
     {
-     "t": "list",
-     "x": [
-      "Understand the input and output",
-      "Break the problem into smaller parts",
-      "Write pseudocode",
-      "Code and test one small change at a time"
-     ]
+     "t": "p",
+     "x": "In plain words: a computer does exactly what you tell it, nothing more. Think of giving directions to someone who takes every word literally."
     },
     {
-     "t": "example",
-     "x": "To add 1 to 100, compute 100 * 101 // 2 instead of doing 99 additions."
+     "t": "p",
+     "x": "How to study these notes: read a small part, type the code yourself, run it, then change one thing and guess what will happen before running it again. Getting errors is a normal part of learning."
     }
    ]
   },
   {
-   "title": "1.2 First program and errors",
+   "title": "1.2 Computational thinking",
+   "blocks": [
+    {
+     "t": "list",
+     "x": [
+      "Understand the problem: what goes in, and what must come out.",
+      "Break it into smaller problems (top-down design).",
+      "Write the steps in plain words (pseudocode).",
+      "Turn each step into code, and test after every small change."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The method matters. To add 1 to 100 you can do 99 additions, or compute 100 * 101 // 2 in one step."
+    }
+   ]
+  },
+  {
+   "title": "1.3 Your first program",
    "blocks": [
     {
      "t": "p",
-     "x": "print() shows output. A comment starts with # and is ignored. The >>> prompt runs one line at a time."
+     "x": "Install Python 3 from python.org. Type code into a file such as hello.py, then run it. The >>> prompt (interactive mode) is for trying one line at a time."
     },
     {
      "t": "example",
-     "x": "print(\"Hello, ASTU!\")"
+     "x": "# A comment starts with # and Python ignores it\nprint(\"Hello, ASTU!\")\nprint(2 + 3)"
     },
+    {
+     "t": "p",
+     "x": "The course libraries cs1robots, cs1media and cs1graphics are not part of standard Python. Install the copies your course or lab provides."
+    }
+   ]
+  },
+  {
+   "title": "1.4 Three kinds of errors",
+   "blocks": [
     {
      "t": "table",
      "rows": [
       [
        "Error",
-       "When",
+       "When it appears",
        "Example"
       ],
       [
        "Syntax",
-       "Before running",
-       "missing colon"
+       "Before the program runs",
+       "if x > 0 without a colon"
       ],
       [
        "Runtime",
-       "While running",
-       "10 / 0"
+       "While it runs",
+       "10 / 0, or hubo.Move()"
       ],
       [
-       "Semantic",
+       "Semantic (logic)",
        "No message, wrong result",
-       "+ instead of *"
+       "Using + where you meant *"
       ]
      ]
     },
     {
-     "t": "tip",
-     "x": "Read an error message from the bottom up."
+     "t": "p",
+     "x": "Read an error message from the bottom: the last line names the error, and the lines above show where it happened."
     }
    ]
   },
   {
-   "title": "1.3 Types and variables",
+   "title": "1.5 Reading the Python 2 slides",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Slides (Python 2)",
+       "These notes (Python 3)"
+      ],
+      [
+       "print x",
+       "print(x)"
+      ],
+      [
+       "raw_input()",
+       "input()"
+      ],
+      [
+       "7 / 5 gives 1",
+       "7 // 5 gives 1, and 7 / 5 gives 1.4"
+      ],
+      [
+       "L.sort(compare)",
+       "L.sort(key=...)"
+      ],
+      [
+       "dict.items() is a list",
+       "list(d.items()) makes a list"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "1.6 Overview",
    "blocks": [
     {
      "t": "p",
-     "x": "Every value is an object with a type. A variable is a name that refers to an object."
-    },
+     "x": "Every piece of data in Python is an object, and every object has a type that decides what you can do with it."
+    }
+   ]
+  },
+  {
+   "title": "1.7 Basic types",
+   "blocks": [
     {
      "t": "table",
      "rows": [
       [
        "Type",
-       "Example"
+       "Meaning",
+       "Examples"
       ],
       [
        "int",
-       "13"
+       "Whole number",
+       "13, -5"
       ],
       [
        "float",
-       "3.14"
+       "Number with a decimal point",
+       "3.14, 2.0"
       ],
       [
        "complex",
+       "Complex number",
        "3 + 6j"
       ],
       [
        "str",
-       "\"Adama\""
+       "Text",
+       "\"Adama\", 'A'"
       ],
       [
        "bool",
-       "True"
+       "Truth value",
+       "True, False"
       ],
       [
        "NoneType",
+       "“No value”",
        "None"
       ]
      ]
     },
     {
      "t": "example",
-     "x": "n = 17\nn = n + 1   # n is now 18"
-    },
-    {
-     "t": "warn",
-     "x": "= assigns a value. == compares two values. Names are case-sensitive and cannot start with a digit."
+     "x": "print(type(13))      # <class 'int'>\nprint(type(3.14))    # <class 'float'>\nprint(type(\"13\"))    # <class 'str'>"
     }
    ]
   },
   {
-   "title": "1.4 Operators",
+   "title": "1.8 Variables and assignment",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A variable is a name that refers to an object. = means “make this name refer to this value”. It is not the equals of mathematics."
+    },
+    {
+     "t": "example",
+     "x": "n = 17\nn = n + 1            # compute the right side first, then rebind n\nprint(n)             # 18\nn = \"seventeen\"      # the same name may later refer to another type"
+    },
+    {
+     "t": "p",
+     "x": "Picture it: a variable is a name tag tied to a value. Follow the code one line at a time:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Line",
+       "What happens",
+       "n is now"
+      ],
+      [
+       "n = 17",
+       "The tag n goes on 17",
+       "17"
+      ],
+      [
+       "n = n + 1",
+       "Python works out 17 + 1, then moves the tag",
+       "18"
+      ],
+      [
+       "n = \"seventeen\"",
+       "The tag moves to a piece of text",
+       "\"seventeen\""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Why this matters. In maths, n = n + 1 is impossible, because no number equals itself plus one. In Python it is an instruction with two steps:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Right side first: look up what n holds now (17) and add 1, giving 18.",
+      "Then the left side: make the name n refer to 18."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Reading = aloud as “gets” helps: “n gets n plus 1”."
+    },
+    {
+     "t": "p",
+     "x": "A common mistake is using a name before giving it a value:"
+    },
+    {
+     "t": "example",
+     "x": "print(price)     # NameError: price does not exist yet\nprice = 50"
+    },
+    {
+     "t": "p",
+     "x": "Python runs from top to bottom, one line at a time, so the value must come first."
+    },
+    {
+     "t": "p",
+     "x": "Names use letters, digits and _, cannot start with a digit, cannot be keywords (def, if, while), and are case-sensitive (Pi is not pi)."
+    }
+   ]
+  },
+  {
+   "title": "1.9 Operators",
    "blocks": [
     {
      "t": "table",
@@ -129,91 +266,245 @@
       [
        "Operator",
        "Meaning",
-       "Example"
+       "Example",
+       "Result"
+      ],
+      [
+       "+ - *",
+       "Add, subtract, multiply",
+       "4 * 3",
+       "12"
       ],
       [
        "/",
-       "division",
-       "7 / 5 = 1.4"
+       "Division",
+       "7 / 5",
+       "1.4"
       ],
       [
        "//",
-       "floor division",
-       "7 // 5 = 1"
+       "Floor division",
+       "7 // 5",
+       "1"
       ],
       [
        "%",
-       "remainder",
-       "7 % 5 = 2"
+       "Remainder",
+       "7 % 5",
+       "2"
       ],
       [
-       "**",
-       "power",
-       "2 ** 10 = 1024"
+       "",
+       "Power",
+       "2  10",
+       "1024"
       ]
      ]
     },
     {
      "t": "p",
-     "x": "Order: parentheses, then **, then * / // %, then + -. Strings can be joined with + and repeated with *."
+     "x": "Precedence: parentheses, then , then * / // %, then + -. So a / 2 * pi means (a ÷ 2) × π, while a / (2 * pi) means a ÷ 2π."
     },
     {
-     "t": "formula",
-     "x": "a = (a // b) × b + (a % b)"
+     "t": "p",
+     "x": "Strings support + (join) and * (repeat): \"ab\" * 3 gives \"ababab\"."
+    },
+    {
+     "t": "p",
+     "x": "Understanding // and %. Share 17 sweets among 5 children. Each child gets 3 (17 // 5), and 2 sweets are left over (17 % 5)."
+    },
+    {
+     "t": "p",
+     "x": "Two everyday uses:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Even or odd: n % 2 is 0 for an even number and 1 for an odd one.",
+      "Minutes to hours: 135 minutes is 135 // 60 = 2 hours and 135 % 60 = 15 minutes."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Working out 2 + 3 * 4  2, one step at a time: first the power, 4  2 = 16. Then multiply, 3 * 16 = 48. Then add, 2 + 48 = 50."
     }
    ]
   },
   {
-   "title": "1.5 Input, conversion and math",
+   "title": "1.10 Input, output and conversion",
    "blocks": [
     {
      "t": "p",
-     "x": "input() always returns a string. Convert it with int() or float() before arithmetic."
+     "x": "input() always returns a string, so convert it before doing arithmetic."
     },
     {
      "t": "example",
-     "x": "age = int(input(\"Your age: \"))\nprint(f\"Next year: {age + 1}\")"
+     "x": "name = input(\"Your name: \")\nage = int(input(\"Your age: \"))\nprint(\"Hello\", name)\nprint(f\"Next year you will be {age + 1}\")\n\nprint(int(\"32\"), float(\"3.5\"), str(17) + \" items\")\nprint(int(17.9))     # 17: int() cuts off, it does not round\nprint(f\"{2 / 3:.2f}\")  # 0.67"
+    },
+    {
+     "t": "p",
+     "x": "What happens, line by line:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "input(\"Your name: \") shows the message and waits until you type and press Enter. What you typed is stored in name.",
+      "input(\"Your age: \") gives back text such as \"19\". int(...) turns it into the number 19. Read nested brackets from the inside out.",
+      "print(\"Hello\", name) shows both items with a space between them.",
+      "In f\"... {age + 1}\", the f means Python calculates whatever is inside { } and puts the result into the text."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Why conversion is needed:"
     },
     {
      "t": "example",
-     "x": "import math\nmath.sqrt(16)   # 4.0"
-    },
-    {
-     "t": "warn",
-     "x": "int(17.9) gives 17: it cuts off and does not round. Floats are approximate, so compare with math.isclose()."
+     "x": "print(\"19\" + \"1\")        # 191  (text is joined)\nprint(int(\"19\") + 1)     # 20   (numbers are added)"
     }
    ]
   },
   {
-   "title": "1.6 Conditions",
+   "title": "1.11 The math module",
    "blocks": [
     {
-     "t": "p",
-     "x": "Comparisons give True or False. Combine them with and, or, not. In if / elif / else only the first true branch runs."
-    },
-    {
      "t": "example",
-     "x": "if score >= 85:\n    print(\"Excellent\")\nelif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")"
+     "x": "import math\n\ndeg = 45\nrad = deg * math.pi / 180\nprint(math.sin(rad), math.sqrt(2) / 2)   # both about 0.7071"
     },
     {
-     "t": "warn",
-     "x": "Blocks need a colon and consistent indentation."
+     "t": "p",
+     "x": "Floats are approximations: 0.1 + 0.2 == 0.3 is False. Compare them with math.isclose(a, b)."
+    },
+    {
+     "t": "p",
+     "x": "Check yourself: what is 17 // 5 * 5 + 17 % 5? Answer: 3 × 5 + 2 = 17. This identity holds for any positive integers."
     }
    ]
   },
   {
-   "title": "1.7 Loops",
+   "title": "1.12 Overview",
    "blocks": [
     {
      "t": "p",
-     "x": "for repeats over a sequence. while repeats as long as a condition is true."
+     "x": "These three constructs are enough to express almost any algorithm. Python marks a block with a colon and indentation. Use 4 spaces and be consistent."
+    },
+    {
+     "t": "p",
+     "x": "In plain words:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "A condition is a choice: *if* it is raining, take an umbrella.",
+      "A loop is repetition: stir *until* the sugar dissolves.",
+      "A function is a named recipe: write it once, use it whenever you need it."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "1.13 Comparisons and logic",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Comparisons (== != < > <= >=) produce True or False. Combine them with and, or, not."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "A",
+       "B",
+       "A and B",
+       "A or B",
+       "not A"
+      ],
+      [
+       "True",
+       "True",
+       "True",
+       "True",
+       "False"
+      ],
+      [
+       "True",
+       "False",
+       "False",
+       "True",
+       "False"
+      ],
+      [
+       "False",
+       "True",
+       "False",
+       "True",
+       "True"
+      ],
+      [
+       "False",
+       "False",
+       "False",
+       "False",
+       "True"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "= assigns and == compares. Python also allows chains such as 0 <= x < 10."
+    }
+   ]
+  },
+  {
+   "title": "1.14 if, elif, else",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "score = int(input(\"Score: \"))\nif score >= 85:\n    print(\"Excellent\")\nelif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")"
+    },
+    {
+     "t": "p",
+     "x": "Only the first true branch runs, so the order of tests matters. If you tested score >= 50 first, 90 would print Pass."
+    },
+    {
+     "t": "p",
+     "x": "Follow it with a score of 70:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Is 70 >= 85? No, so skip the first block.",
+      "Is 70 >= 50? Yes, so print Pass.",
+      "A branch has run, so else is skipped."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Indentation tells Python which lines belong to the choice:"
+    },
+    {
+     "t": "example",
+     "x": "if score >= 50:\n    print(\"Pass\")          # only when the test is True\n    print(\"Well done\")     # only when the test is True\nprint(\"Finished\")          # always runs"
+    },
+    {
+     "t": "p",
+     "x": "Separate ifs are different from elif. With three separate if statements, every test is checked and several blocks may run. With if / elif / else, exactly one runs."
+    }
+   ]
+  },
+  {
+   "title": "1.15 for loops",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Use for when you know what to go through or how many times."
     },
     {
      "t": "table",
      "rows": [
       [
        "Call",
-       "Numbers"
+       "Numbers produced"
       ],
       [
        "range(4)",
@@ -230,37 +521,255 @@
      ]
     },
     {
-     "t": "list",
-     "x": [
-      "break leaves the loop",
-      "continue skips to the next repetition",
-      "pass does nothing"
+     "t": "example",
+     "x": "total = 0\nfor i in range(1, 11):\n    total += i\nprint(total)              # 55\n\nfor i in range(1, 5):\n    print(\"*\" * i)        # a small triangle"
+    },
+    {
+     "t": "p",
+     "x": "Trace the first loop. total starts at 0, and total += i means total = total + i."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Round",
+       "i",
+       "total after the round"
+      ],
+      [
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "6"
+      ],
+      [
+       "…",
+       "…",
+       "…"
+      ],
+      [
+       "10",
+       "10",
+       "55"
+      ]
      ]
     },
     {
-     "t": "warn",
-     "x": "A while loop whose condition never becomes false runs forever."
+     "t": "p",
+     "x": "How the for line works. In for i in range(1, 11):, Python takes the first number, stores it in i, runs the indented lines, then comes back for the next number. It stops when there are none left. The end number, 11, is not included."
+    },
+    {
+     "t": "p",
+     "x": "The triangle, round by round:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "i",
+       "\"*\" * i prints"
+      ],
+      [
+       "1",
+       "*"
+      ],
+      [
+       "2",
+       ""
+      ],
+      [
+       "3",
+       "*"
+      ],
+      [
+       "4",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Common mistake: putting total = 0 inside the loop. It would reset the total on every round, so the answer would be only the last number."
     }
    ]
   },
   {
-   "title": "1.8 Functions and scope",
+   "title": "1.16 while loops",
    "blocks": [
     {
      "t": "p",
-     "x": "def names a block of code for reuse. Parameters are in the definition; arguments are passed in the call. return sends a value back; without it the result is None."
+     "x": "Use while to repeat as long as a condition is true. Something inside must eventually make it false, or the loop never ends."
     },
     {
      "t": "example",
-     "x": "def double(x, times=2):\n    return x * times"
+     "x": "n = 1\nwhile n < 100:\n    n *= 2\nprint(n)                  # 128\n\nwhile True:\n    word = input(\"Word (quit to stop): \")\n    if word == \"quit\":\n        break             # leave the loop\n    print(len(word))"
     },
     {
      "t": "p",
-     "x": "A variable assigned inside a function is local. global makes a name refer to the global variable. Functions can be passed to other functions."
+     "x": "The doubling loop in slow motion. Python checks the condition before every round."
     },
     {
-     "t": "tip",
-     "x": "print only shows a value; return lets the program use it."
+     "t": "table",
+     "rows": [
+      [
+       "Check n < 100",
+       "Result",
+       "n after n *= 2"
+      ],
+      [
+       "1 < 100",
+       "True",
+       "2"
+      ],
+      [
+       "2 < 100",
+       "True",
+       "4"
+      ],
+      [
+       "4 < 100",
+       "True",
+       "8"
+      ],
+      [
+       "8 < 100",
+       "True",
+       "16"
+      ],
+      [
+       "16 < 100",
+       "True",
+       "32"
+      ],
+      [
+       "32 < 100",
+       "True",
+       "64"
+      ],
+      [
+       "64 < 100",
+       "True",
+       "128"
+      ],
+      [
+       "128 < 100",
+       "False",
+       "loop ends"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "n *= 2 is short for n = n * 2."
+    },
+    {
+     "t": "p",
+     "x": "for or while? Use for if you can say how many times (“greet 5 students”). Use while if you can only say when to stop (“ask until the password is right”). If a program never stops, press Ctrl+C."
+    },
+    {
+     "t": "p",
+     "x": "continue skips to the next repetition. pass does nothing and is used where Python requires a block."
+    }
+   ]
+  },
+  {
+   "title": "1.17 Functions",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A function names a block of code so you can reuse it. Do not repeat yourself."
+    },
+    {
+     "t": "example",
+     "x": "def compute_interest(amount, rate, years=1):\n    \"\"\"Return the value after compound interest.\"\"\"\n    return amount * (1 + rate / 100) ** years\n\nprint(compute_interest(500, 2.0, 15))\nprint(compute_interest(500, 2.0))                   # years defaults to 1\nprint(compute_interest(years=3, amount=100, rate=5))  # named arguments"
+    },
+    {
+     "t": "p",
+     "x": "Reading this: def only *teaches* Python the recipe. Nothing runs until you call it by writing its name with parentheses. In compute_interest(500, 2.0, 15), amount becomes 500, rate becomes 2.0 and years becomes 15."
+    },
+    {
+     "t": "p",
+     "x": "A smaller example first:"
+    },
+    {
+     "t": "example",
+     "x": "def add(a, b):\n    result = a + b\n    return result\n\nx = add(2, 3)\nprint(x * 10)        # 50"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Python reads def and remembers the function, but runs nothing inside it.",
+      "It reaches add(2, 3), so it jumps into the function with a = 2 and b = 3.",
+      "return result sends 5 back to the place of the call.",
+      "The line becomes x = 5."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "print versus return:"
+    },
+    {
+     "t": "example",
+     "x": "def show_double(n):\n    print(n * 2)         # only shows it\n\ndef get_double(n):\n    return n * 2         # hands it back\n\na = show_double(4)       # shows 8, but a is None\nb = get_double(4)        # shows nothing, but b is 8"
+    },
+    {
+     "t": "list",
+     "x": [
+      "Parameters are the names in the definition. Arguments are the values you pass, matched left to right unless named.",
+      "return sends a value back and ends the function. Without it the function returns None.",
+      "print only shows a value. return gives it to the program to use."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "1.18 Local and global variables",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A variable assigned inside a function is local: it exists only during that call."
+    },
+    {
+     "t": "example",
+     "x": "a = 99\n\ndef show():\n    print(a)        # reading a global is allowed\n\ndef broken():\n    print(a)        # error: a is local here because of the next line\n    a = 77\n\ndef change():\n    global a        # now a means the global one\n    a = 77"
+    },
+    {
+     "t": "p",
+     "x": "Think of rooms. A global variable is written on a board in the corridor, where everyone can read it. A local variable is a note inside one room, thrown away when you leave."
+    },
+    {
+     "t": "list",
+     "x": [
+      "show() only reads a, so Python looks in the corridor and prints 99.",
+      "broken() assigns a somewhere inside, so Python treats a as a room note for the whole function. At the print line the note is still empty, so you get an error.",
+      "change() says global a, so it rewrites the board in the corridor."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Prefer parameters and return values. Global variables can be changed by mistake from anywhere in a large program."
+    }
+   ]
+  },
+  {
+   "title": "1.19 Functions as values",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A function is an object, so you can pass it to another function. Such a receiving function is called higher-order."
+    },
+    {
+     "t": "example",
+     "x": "import math\n\ndef f(x):\n    return math.sin(x / 3 + math.pi / 4)\n\ndef print_table(func, x0, x1, step):\n    x = x0\n    while x <= x1:\n        print(x, func(x))\n        x += step\n\nprint_table(f, -math.pi, math.pi, math.pi / 4)   # f, not f()"
     }
    ]
   }
