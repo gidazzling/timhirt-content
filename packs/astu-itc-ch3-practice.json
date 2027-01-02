@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch3-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 3 Practice: Collections and files",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "What is \"abcdefg\"[0]?",
+   "options": [
+    "b",
+    "g",
+    "a",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "Indexing starts at 0.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What is \"abcdefg\"[-1]?",
+   "options": [
+    "g",
+    "a",
+    "f",
+    "-1"
+   ],
+   "answer": 0,
+   "explain": "-1 is the last item.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What is \"abcdefg\"[1:3]?",
+   "options": [
+    "abc",
+    "bc",
+    "bcd",
+    "ab"
+   ],
+   "answer": 1,
+   "explain": "The end index is excluded.",
+   "topic": "Slicing"
+  },
+  {
+   "q": "What is \"abcdefg\"[3:]?",
+   "options": [
+    "cdefg",
+    "abc",
+    "efg",
+    "defg"
+   ],
+   "answer": 3,
+   "explain": "The slice runs from index 3 to the end.",
+   "topic": "Slicing"
+  },
+  {
+   "q": "What is \"ASTU\"[::-1]?",
+   "options": [
+    "ASTU",
+    "UTSA",
+    "UTS",
+    "ATSU"
+   ],
+   "answer": 1,
+   "explain": "A step of -1 reverses.",
+   "topic": "Slicing"
+  },
+  {
+   "q": "What is \"Ab\".upper()?",
+   "options": [
+    "AB",
+    "ab",
+    "Ab",
+    "aB"
+   ],
+   "answer": 0,
+   "explain": "upper makes capitals.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What does \"a b c\".split() give?",
+   "options": [
+    "A tuple of 5 characters",
+    "One joined string",
+    "A list of 3 words",
+    "A set of spaces"
+   ],
+   "answer": 2,
+   "explain": "split breaks at spaces.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What is \"-\".join([\"a\",\"b\"])?",
+   "options": [
+    "-ab",
+    "ab-",
+    "-a-b-",
+    "a-b"
+   ],
+   "answer": 3,
+   "explain": "The separator goes between items.",
+   "topic": "Strings"
+  },
+  {
+   "q": "Which cannot be changed?",
+   "options": [
+    "array",
+    "dict",
+    "tuple",
+    "set"
+   ],
+   "answer": 2,
+   "explain": "Tuples are immutable.",
+   "topic": "Types"
+  },
+  {
+   "q": "Which is a one-item tuple?",
+   "options": [
+    "(2,)",
+    "(2.0)",
+    "[2]",
+    "{2}"
+   ],
+   "answer": 0,
+   "explain": "The comma makes the tuple.",
+   "topic": "Tuples"
+  },
+  {
+   "q": "x, y = (1, 2). What is y?",
+   "options": [
+    "2",
+    "1",
+    "(1, 2)",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "Unpacking assigns in order.",
+   "topic": "Tuples"
+  },
+  {
+   "q": "Which adds to the end of a list?",
+   "options": [
+    "append",
+    "add",
+    "push",
+    "extend_one"
+   ],
+   "answer": 0,
+   "explain": "append adds one item.",
+   "topic": "Lists"
+  },
+  {
+   "q": "Which removes and returns the last item?",
+   "options": [
+    "pop",
+    "drop",
+    "cut",
+    "delete"
+   ],
+   "answer": 0,
+   "explain": "pop returns what it removes.",
+   "topic": "Lists"
+  },
+  {
+   "q": "What does a.remove(38) do?",
+   "options": [
+    "Removes the last 38 items",
+    "Removes every 38",
+    "Adds 38",
+    "Removes the first 38"
+   ],
+   "answer": 3,
+   "explain": "remove works by value.",
+   "topic": "Lists"
+  },
+  {
+   "q": "What is len([1, 2, 3])?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "There are three items.",
+   "topic": "Lists"
+  },
+  {
+   "q": "What is sum([1, 2, 3])?",
+   "options": [
+    "3",
+    "5",
+    "6",
+    "123"
+   ],
+   "answer": 2,
+   "explain": "The items are added.",
+   "topic": "Lists"
+  },
+  {
+   "q": "a=[1]; b=a; b.append(2). What is a?",
+   "options": [
+    "[1]",
+    "[1, 2]",
+    "[2]",
+    "[2, 1]"
+   ],
+   "answer": 1,
+   "explain": "Both names refer to one list.",
+   "topic": "Aliasing"
+  },
+  {
+   "q": "Which copies list a?",
+   "options": [
+    "a",
+    "a.same()",
+    "=a",
+    "a[:]"
+   ],
+   "answer": 3,
+   "explain": "A full slice makes a new list.",
+   "topic": "Aliasing"
+  },
+  {
+   "q": "What does a.sort() return?",
+   "options": [
+    "A new list",
+    "None",
+    "True",
+    "The first item"
+   ],
+   "answer": 1,
+   "explain": "It sorts in place.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "What does sorted(a) return?",
+   "options": [
+    "None",
+    "The original list reversed",
+    "A new sorted list",
+    "A tuple"
+   ],
+   "answer": 2,
+   "explain": "The original is unchanged.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "What does key= in sort give?",
+   "options": [
+    "The list length",
+    "The dictionary key only",
+    "The value to compare",
+    "The first item"
+   ],
+   "answer": 2,
+   "explain": "The function computes what to compare.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "What is a lambda?",
+   "options": [
+    "A kind of always-sorted list",
+    "A loop keyword",
+    "A small unnamed function",
+    "A file mode"
+   ],
+   "answer": 2,
+   "explain": "lambda writes a function inline.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What does {\"a\":1}.get(\"b\", -1) give?",
+   "options": [
+    "1",
+    "None",
+    "-1",
+    "KeyError"
+   ],
+   "answer": 2,
+   "explain": "The default is returned.",
+   "topic": "Dictionaries"
+  },
+  {
+   "q": "What does d[\"zz\"] do if missing?",
+   "options": [
+    "Creates zz with 0",
+    "Returns 0",
+    "Raises KeyError",
+    "Adds zz"
+   ],
+   "answer": 2,
+   "explain": "Square brackets require the key.",
+   "topic": "Dictionaries"
+  },
+  {
+   "q": "Which can be a dictionary key?",
+   "options": [
+    "A tuple of numbers",
+    "A dictionary of numbers",
+    "A set of numbers",
+    "A dict of numbers"
+   ],
+   "answer": 0,
+   "explain": "Keys must be immutable.",
+   "topic": "Dictionaries"
+  },
+  {
+   "q": "What does d.items() give?",
+   "options": [
+    "Only the keys",
+    "Key and value pairs",
+    "Only the first key found",
+    "The dict size"
+   ],
+   "answer": 1,
+   "explain": "Each item is a pair.",
+   "topic": "Dictionaries"
+  },
+  {
+   "q": "What is {1,2,3} & {2,3,4}?",
+   "options": [
+    "{1, 4}",
+    "{2, 3}",
+    "{1, 2, 3, 4}",
+    "{1}"
+   ],
+   "answer": 1,
+   "explain": "& is intersection.",
+   "topic": "Sets"
+  },
+  {
+   "q": "What does set([1,1,2]) give?",
+   "options": [
+    "{1, 1, 2}",
+    "{1, 2}",
+    "[1, 2]",
+    "{2}"
+   ],
+   "answer": 1,
+   "explain": "Duplicates are removed.",
+   "topic": "Sets"
+  },
+  {
+   "q": "Which mode overwrites a file?",
+   "options": [
+    "\"r\"",
+    "\"a\"",
+    "\"x+r\"",
+    "\"w\""
+   ],
+   "answer": 3,
+   "explain": "w replaces the content.",
+   "topic": "Files"
+  },
+  {
+   "q": "Which mode adds at the end?",
+   "options": [
+    "\"w\"",
+    "\"a\"",
+    "\"r\"",
+    "\"e\""
+   ],
+   "answer": 1,
+   "explain": "a appends.",
+   "topic": "Files"
+  },
+  {
+   "q": "Why use with open(...)?",
+   "options": [
+    "It compresses the text file",
+    "It encrypts the text",
+    "It sorts the lines",
+    "It closes the file itself"
+   ],
+   "answer": 3,
+   "explain": "The file closes when the block ends.",
+   "topic": "Files"
+  },
+  {
+   "q": "What does strip() remove?",
+   "options": [
+    "All letters",
+    "Inner spaces only",
+    "Every comma",
+    "Outer whitespace"
+   ],
+   "answer": 3,
+   "explain": "It trims both ends.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What is 5 not in [1,2,3]?",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "5 is absent.",
+   "topic": "Membership"
+  },
+  {
+   "q": "[n for n in range(5) if n%2==0] is?",
+   "options": [
+    "[1, 3]",
+    "[0, 2, 4]",
+    "[0, 1, 2]",
+    "[2, 4]"
+   ],
+   "answer": 1,
+   "explain": "It keeps even numbers.",
+   "topic": "Comprehensions"
+  },
+  {
+   "q": "{n: n*n for n in range(3)} is?",
+   "options": [
+    "{1:1, 2:4, 3:9}",
+    "[0, 1, 4]",
+    "{0, 1, 4}",
+    "{0:0, 1:1, 2:4}"
+   ],
+   "answer": 3,
+   "explain": "Keys 0 to 2 map to squares.",
+   "topic": "Comprehensions"
+  },
+  {
+   "q": "list(map(int, \"3 4\".split())) is?",
+   "options": [
+    "[3, 4]",
+    "[\"3\", \"4\"]",
+    "[7]",
+    "(3, 4)"
+   ],
+   "answer": 0,
+   "explain": "map applies int to each.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What is \"ab\"*2?",
+   "options": [
+    "abab",
+    "aabb",
+    "ab2",
+    "ab ab"
+   ],
+   "answer": 0,
+   "explain": "The string repeats.",
+   "topic": "Strings"
+  },
+  {
+   "q": "Which finds a substring position?",
+   "options": [
+    "seek_in",
+    "where",
+    "find",
+    "locate"
+   ],
+   "answer": 2,
+   "explain": "find returns the index.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What does list.insert(0, 5) do?",
+   "options": [
+    "Puts 0 at position 5",
+    "Replaces the first item",
+    "Adds 5 at the end",
+    "Puts 5 at the front"
+   ],
+   "answer": 3,
+   "explain": "The first argument is the position.",
+   "topic": "Lists"
+  },
+  {
+   "q": "A word is abecedarian if its letters are?",
+   "options": [
+    "All the same letter",
+    "All of them consonants",
+    "All vowels",
+    "In alphabetical order"
+   ],
+   "answer": 3,
+   "explain": "list(w) == sorted(w).",
+   "topic": "Word play"
+  }
+ ]
+}

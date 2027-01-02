@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch4-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 4 Practice: Objects and graphics",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "What is a class?",
+   "options": [
+    "A finished drawing on screen",
+    "A list of colours",
+    "A kind of loop",
+    "A blueprint for objects"
+   ],
+   "answer": 3,
+   "explain": "Objects are made from classes.",
+   "topic": "Objects"
+  },
+  {
+   "q": "What is an instance?",
+   "options": [
+    "A function of a module",
+    "A module file",
+    "An object of a class",
+    "A canvas colour"
+   ],
+   "answer": 2,
+   "explain": "Each created object is an instance.",
+   "topic": "Objects"
+  },
+  {
+   "q": "Where is point (0, 0)?",
+   "options": [
+    "Top left",
+    "Bottom left",
+    "Centre",
+    "Top right"
+   ],
+   "answer": 0,
+   "explain": "Canvas coordinates start at the top left.",
+   "topic": "Coordinates"
+  },
+  {
+   "q": "Which way does y grow?",
+   "options": [
+    "Downward",
+    "Upward",
+    "Leftward",
+    "Inward"
+   ],
+   "answer": 0,
+   "explain": "Larger y is lower.",
+   "topic": "Coordinates"
+  },
+  {
+   "q": "In Canvas(300, 200), what is 300?",
+   "options": [
+    "Height",
+    "Width",
+    "Depth",
+    "Radius"
+   ],
+   "answer": 1,
+   "explain": "Width comes first.",
+   "topic": "Canvas"
+  },
+  {
+   "q": "Which shows a shape on paper?",
+   "options": [
+    "paper.show_one(shape)",
+    "shape.draw()",
+    "paper.put_in(shape)",
+    "paper.add(shape)"
+   ],
+   "answer": 3,
+   "explain": "Shapes appear once added.",
+   "topic": "Canvas"
+  },
+  {
+   "q": "In Circle(30, p), what is 30?",
+   "options": [
+    "Diameter",
+    "Depth",
+    "Width",
+    "Radius"
+   ],
+   "answer": 3,
+   "explain": "The first argument is the radius.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "The point of a Square is its?",
+   "options": [
+    "Top left corner",
+    "Bottom edge",
+    "Right corner",
+    "Centre"
+   ],
+   "answer": 3,
+   "explain": "Squares are placed by centre.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "Rectangle(70, 30, p): what is 30?",
+   "options": [
+    "Width",
+    "Depth",
+    "Height",
+    "Radius"
+   ],
+   "answer": 2,
+   "explain": "The order is width, height.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "Which makes a triangle?",
+   "options": [
+    "Square with equal sides",
+    "Square with 3 sides",
+    "Layer with 3 depths",
+    "Polygon with 3 points"
+   ],
+   "answer": 3,
+   "explain": "Polygon joins the points.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "Which is connected lines?",
+   "options": [
+    "Layer",
+    "Square",
+    "Canvas",
+    "Path"
+   ],
+   "answer": 3,
+   "explain": "Path joins points with lines.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "Which changes the inside colour?",
+   "options": [
+    "setFillColor",
+    "setBorderColor",
+    "setInk",
+    "setShade"
+   ],
+   "answer": 0,
+   "explain": "Fill is the interior.",
+   "topic": "Methods"
+  },
+  {
+   "q": "Which changes the outline width?",
+   "options": [
+    "setOutlineThickness",
+    "setBorderWidth",
+    "setEdge",
+    "setThick"
+   ],
+   "answer": 1,
+   "explain": "The border is the outline.",
+   "topic": "Methods"
+  },
+  {
+   "q": "move(4, 0) does what?",
+   "options": [
+    "Goes to point (4, 0)",
+    "Shifts down by 4",
+    "Shifts right by 4",
+    "Rotates by 4"
+   ],
+   "answer": 2,
+   "explain": "move is relative.",
+   "topic": "Movement"
+  },
+  {
+   "q": "moveTo(4, 0) does what?",
+   "options": [
+    "Rotates by 4 degrees",
+    "Goes to point (4, 0)",
+    "Shifts up by 4",
+    "Scales by 4"
+   ],
+   "answer": 1,
+   "explain": "moveTo is absolute.",
+   "topic": "Movement"
+  },
+  {
+   "q": "car.move(4, 0) runs 50 times. Distance?",
+   "options": [
+    "200",
+    "4000000",
+    "54",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "50 × 4 = 200.",
+   "topic": "Movement"
+  },
+  {
+   "q": "Which is in front, depth 20 or 60?",
+   "options": [
+    "Depth 60",
+    "Neither one",
+    "Depth 20",
+    "The one added first"
+   ],
+   "answer": 2,
+   "explain": "Smaller depth is nearer.",
+   "topic": "Depth"
+  },
+  {
+   "q": "What is the default depth?",
+   "options": [
+    "50",
+    "0",
+    "100",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "Shapes start at 50.",
+   "topic": "Depth"
+  },
+  {
+   "q": "rotate(90) turns which way?",
+   "options": [
+    "Counterclockwise",
+    "It mirrors",
+    "It does not turn",
+    "Clockwise"
+   ],
+   "answer": 3,
+   "explain": "Angles turn clockwise.",
+   "topic": "Transform"
+  },
+  {
+   "q": "scale(2) does what?",
+   "options": [
+    "Copies the shape twice",
+    "Doubles the size",
+    "Copies twice",
+    "Sets depth 2"
+   ],
+   "answer": 1,
+   "explain": "scale resizes.",
+   "topic": "Transform"
+  },
+  {
+   "q": "Which mirrors a shape?",
+   "options": [
+    "turn",
+    "flip",
+    "swap",
+    "invert"
+   ],
+   "answer": 1,
+   "explain": "flip mirrors the object.",
+   "topic": "Transform"
+  },
+  {
+   "q": "adjustReference changes?",
+   "options": [
+    "The title of the canvas window",
+    "The pivot for rotate and scale",
+    "The depth of every shape",
+    "The mouse position"
+   ],
+   "answer": 1,
+   "explain": "It moves the reference point.",
+   "topic": "Transform"
+  },
+  {
+   "q": "Which makes a separate copy?",
+   "options": [
+    "clone()",
+    "copy_name()",
+    "=",
+    "again()"
+   ],
+   "answer": 0,
+   "explain": "clone creates a new object.",
+   "topic": "Copies"
+  },
+  {
+   "q": "moon = sun, then colour moon. The sun?",
+   "options": [
+    "Stays the same",
+    "Is deleted",
+    "Is cloned",
+    "Changes too"
+   ],
+   "answer": 3,
+   "explain": "Both names are one object.",
+   "topic": "Copies"
+  },
+  {
+   "q": "What must you do after clone()?",
+   "options": [
+    "Add the copy to the canvas",
+    "Delete the canvas and remake it",
+    "Restart the whole program",
+    "Set its radius to zero"
+   ],
+   "answer": 0,
+   "explain": "A copy is not shown until added.",
+   "topic": "Copies"
+  },
+  {
+   "q": "What is a Layer for?",
+   "options": [
+    "Storing text files",
+    "Saving drawings to a text file",
+    "Reading images",
+    "Moving shapes as one group"
+   ],
+   "answer": 3,
+   "explain": "Layers group shapes.",
+   "topic": "Layers"
+  },
+  {
+   "q": "How is animation made?",
+   "options": [
+    "One very large move",
+    "Many small moves with pauses",
+    "Closing and reopening the canvas",
+    "Closing the canvas"
+   ],
+   "answer": 1,
+   "explain": "Repeated steps look like motion.",
+   "topic": "Animation"
+  },
+  {
+   "q": "Which pauses a short time?",
+   "options": [
+    "sleep(0.05)",
+    "stop(0.05)",
+    "delay_all()",
+    "break"
+   ],
+   "answer": 0,
+   "explain": "sleep comes from time.",
+   "topic": "Animation"
+  },
+  {
+   "q": "Which waits for a user action?",
+   "options": [
+    "paper.stop()",
+    "paper.read()",
+    "paper.wait()",
+    "input.click()"
+   ],
+   "answer": 2,
+   "explain": "wait returns an event.",
+   "topic": "Events"
+  },
+  {
+   "q": "Which gives the click position?",
+   "options": [
+    "getClickPosition()",
+    "getMouseLocation()",
+    "mouse.where()",
+    "clickXY()"
+   ],
+   "answer": 1,
+   "explain": "It is called on the event.",
+   "topic": "Events"
+  },
+  {
+   "q": "Which is a colour name used here?",
+   "options": [
+    "\"sky-blue!\"",
+    "\"clear99\"",
+    "\"skyBlue\"",
+    "\"bluest\""
+   ],
+   "answer": 2,
+   "explain": "skyBlue is a named colour.",
+   "topic": "Colours"
+  },
+  {
+   "q": "An RGB colour is?",
+   "options": [
+    "Row, grid, block values",
+    "Radius, gap, border",
+    "Red, green, blue values",
+    "Right, go, back"
+   ],
+   "answer": 2,
+   "explain": "Three numbers give a colour.",
+   "topic": "Colours"
+  },
+  {
+   "q": "Which import gives the shapes?",
+   "options": [
+    "from cs1media import * as g",
+    "import math",
+    "from cs1graphics import *",
+    "import random"
+   ],
+   "answer": 2,
+   "explain": "Shapes live in cs1graphics.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Drawing steps in order?",
+   "options": [
+    "Add, create, delete",
+    "Create, style, add",
+    "Style, wait, close",
+    "Clone, delete, add"
+   ],
+   "answer": 1,
+   "explain": "Make it, set it up, show it.",
+   "topic": "Canvas"
+  },
+  {
+   "q": "Which places a Text object?",
+   "options": [
+    "moveTo(x, y)",
+    "setText(x, y)",
+    "textAt(x)",
+    "write(x, y)"
+   ],
+   "answer": 0,
+   "explain": "Text is moved into place.",
+   "topic": "Shapes"
+  },
+  {
+   "q": "sun.setFillColor(\"yellow\") is a call to a?",
+   "options": [
+    "Method",
+    "Module",
+    "Keyword",
+    "Class"
+   ],
+   "answer": 0,
+   "explain": "An action of an object.",
+   "topic": "Objects"
+  },
+  {
+   "q": "A circle's colour is part of its?",
+   "options": [
+    "Loop",
+    "Module",
+    "State",
+    "Import"
+   ],
+   "answer": 2,
+   "explain": "State is the object's data.",
+   "topic": "Objects"
+  },
+  {
+   "q": "mix(c1, c2, 0) gives?",
+   "options": [
+    "c2",
+    "Black",
+    "c1",
+    "White"
+   ],
+   "answer": 2,
+   "explain": "t = 0 is the first colour.",
+   "topic": "Colours"
+  },
+  {
+   "q": "mix(c1, c2, 1) gives?",
+   "options": [
+    "c1",
+    "Black",
+    "Grey",
+    "c2"
+   ],
+   "answer": 3,
+   "explain": "t = 1 is the second colour.",
+   "topic": "Colours"
+  },
+  {
+   "q": "Why set the grass depth to 75?",
+   "options": [
+    "To make it draw much faster",
+    "To keep it behind others",
+    "To make it move",
+    "To make it wider"
+   ],
+   "answer": 1,
+   "explain": "Larger depth is further back.",
+   "topic": "Depth"
+  }
+ ]
+}

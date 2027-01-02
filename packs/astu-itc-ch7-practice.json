@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch7-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 7 Practice: Errors, modules, classes and data",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "Which block holds risky code?",
+   "options": [
+    "except",
+    "try",
+    "finally",
+    "raise"
+   ],
+   "answer": 1,
+   "explain": "Errors are watched there.",
+   "topic": "Exceptions"
+  },
+  {
+   "q": "Which block handles the error?",
+   "options": [
+    "except",
+    "try",
+    "else_if",
+    "catch"
+   ],
+   "answer": 0,
+   "explain": "Python uses except.",
+   "topic": "Exceptions"
+  },
+  {
+   "q": "Which block always runs?",
+   "options": [
+    "try",
+    "except_always",
+    "raise",
+    "finally"
+   ],
+   "answer": 3,
+   "explain": "It runs with or without errors.",
+   "topic": "Exceptions"
+  },
+  {
+   "q": "int(\"abc\") raises?",
+   "options": [
+    "TypeError",
+    "ValueError",
+    "KeyError",
+    "IndexError"
+   ],
+   "answer": 1,
+   "explain": "The text is not a number.",
+   "topic": "Errors"
+  },
+  {
+   "q": "\"a\" + 1 raises?",
+   "options": [
+    "TypeError",
+    "ValueError",
+    "NameError",
+    "KeyError"
+   ],
+   "answer": 0,
+   "explain": "The types do not match.",
+   "topic": "Errors"
+  },
+  {
+   "q": "Using an undefined name raises?",
+   "options": [
+    "TypeError",
+    "IndexError",
+    "NameError",
+    "ValueError"
+   ],
+   "answer": 2,
+   "explain": "Python does not know it.",
+   "topic": "Errors"
+  },
+  {
+   "q": "[1,2][5] raises?",
+   "options": [
+    "KeyError",
+    "IndexError",
+    "NameError",
+    "ValueError"
+   ],
+   "answer": 1,
+   "explain": "The position does not exist.",
+   "topic": "Errors"
+  },
+  {
+   "q": "1 / 0 raises?",
+   "options": [
+    "ArithmeticOverflow",
+    "TypeError",
+    "ZeroDivisionError",
+    "MathError"
+   ],
+   "answer": 2,
+   "explain": "Division by zero is not allowed.",
+   "topic": "Errors"
+  },
+  {
+   "q": "Opening a missing file for reading raises?",
+   "options": [
+    "KeyError",
+    "FileNotFoundError",
+    "PermissionDeniedError",
+    "NameError"
+   ],
+   "answer": 1,
+   "explain": "The file is not there.",
+   "topic": "Errors"
+  },
+  {
+   "q": "Which keyword creates an error on purpose?",
+   "options": [
+    "throw",
+    "error",
+    "raise",
+    "except"
+   ],
+   "answer": 2,
+   "explain": "raise signals it.",
+   "topic": "Exceptions"
+  },
+  {
+   "q": "A module is?",
+   "options": [
+    "A kind of variable",
+    "A .py file of code",
+    "A drawing window",
+    "A loop type"
+   ],
+   "answer": 1,
+   "explain": "It can be imported.",
+   "topic": "Modules"
+  },
+  {
+   "q": "Which imports only randint?",
+   "options": [
+    "import randint from random",
+    "use random.randint",
+    "include randint",
+    "from random import randint"
+   ],
+   "answer": 3,
+   "explain": "from ... import name.",
+   "topic": "Modules"
+  },
+  {
+   "q": "randint(2, 20) can give?",
+   "options": [
+    "1",
+    "21",
+    "20",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "Both ends are included.",
+   "topic": "Modules"
+  },
+  {
+   "q": "__name__ == \"__main__\" is true when?",
+   "options": [
+    "The file is only imported",
+    "The file is run directly",
+    "A function returns",
+    "An error occurs"
+   ],
+   "answer": 1,
+   "explain": "It separates running from importing.",
+   "topic": "Modules"
+  },
+  {
+   "q": "A package is?",
+   "options": [
+    "A folder of modules",
+    "A single long function",
+    "A list of errors",
+    "A text file"
+   ],
+   "answer": 0,
+   "explain": "Modules grouped in a folder.",
+   "topic": "Packages"
+  },
+  {
+   "q": "Which file marks the package here?",
+   "options": [
+    "__init__.py",
+    "main.txt",
+    "__main__.config.py",
+    "index.run"
+   ],
+   "answer": 0,
+   "explain": "It may be empty.",
+   "topic": "Packages"
+  },
+  {
+   "q": "Which holds command line arguments?",
+   "options": [
+    "os.args",
+    "sys.argv",
+    "sys.input",
+    "time.argv"
+   ],
+   "answer": 1,
+   "explain": "It is a list of strings.",
+   "topic": "Command line"
+  },
+  {
+   "q": "What is sys.argv[0]?",
+   "options": [
+    "The number of arguments given",
+    "The number of words",
+    "An empty list",
+    "The program's file name"
+   ],
+   "answer": 3,
+   "explain": "User arguments follow it.",
+   "topic": "Command line"
+  },
+  {
+   "q": "Which lists files in a folder?",
+   "options": [
+    "os.files()",
+    "os.listdir(\".\")",
+    "sys.list()",
+    "os.get_all_files()"
+   ],
+   "answer": 1,
+   "explain": "listdir returns names.",
+   "topic": "Modules"
+  },
+  {
+   "q": "Which gives the current folder?",
+   "options": [
+    "os.here()",
+    "sys.folder()",
+    "os.getcwd()",
+    "os.path_now()"
+   ],
+   "answer": 2,
+   "explain": "cwd means current working directory.",
+   "topic": "Modules"
+  },
+  {
+   "q": "Which gives today's date?",
+   "options": [
+    "date.today()",
+    "time.date()",
+    "calendar.now()",
+    "today.date()"
+   ],
+   "answer": 0,
+   "explain": "It is in datetime.",
+   "topic": "Modules"
+  },
+  {
+   "q": "Which method runs on creation?",
+   "options": [
+    "__init__",
+    "__str__",
+    "__start__",
+    "__new_line__"
+   ],
+   "answer": 0,
+   "explain": "It sets up the object.",
+   "topic": "Classes"
+  },
+  {
+   "q": "What is self?",
+   "options": [
+    "The object itself",
+    "The class file",
+    "A global list",
+    "The module that defined it"
+   ],
+   "answer": 0,
+   "explain": "Methods act on it.",
+   "topic": "Classes"
+  },
+  {
+   "q": "What does __str__ control?",
+   "options": [
+    "How it is deleted",
+    "How it is saved to a file",
+    "How the object prints",
+    "How it compares"
+   ],
+   "answer": 2,
+   "explain": "print uses it.",
+   "topic": "Classes"
+  },
+  {
+   "q": "s = Student(\"Hana\", 91). s is?",
+   "options": [
+    "A class",
+    "A function",
+    "A method",
+    "An object"
+   ],
+   "answer": 3,
+   "explain": "It is an instance.",
+   "topic": "Classes"
+  },
+  {
+   "q": "def f(): return \"a\", 1 returns a?",
+   "options": [
+    "Tuple",
+    "Dictionary",
+    "Set",
+    "Dict"
+   ],
+   "answer": 0,
+   "explain": "Values are packed together.",
+   "topic": "Functions"
+  },
+  {
+   "q": "swap(x, y) that swaps only parameters does?",
+   "options": [
+    "Not change x and y",
+    "Swap x and y",
+    "Change both x and y",
+    "Raise an error"
+   ],
+   "answer": 0,
+   "explain": "Only local names change.",
+   "topic": "Functions"
+  },
+  {
+   "q": "1 / 0.00080110 is about?",
+   "options": [
+    "801",
+    "1801",
+    "1248",
+    "124"
+   ],
+   "answer": 2,
+   "explain": "Won per dollar.",
+   "topic": "Data"
+  },
+  {
+   "q": "The date 2009/05/11 becomes?",
+   "options": [
+    "11052009",
+    "2009511",
+    "200905",
+    "20090511"
+   ],
+   "answer": 3,
+   "explain": "year×10000 + month×100 + day.",
+   "topic": "Data"
+  },
+  {
+   "q": "20090511 // 100 is?",
+   "options": [
+    "2009",
+    "200905110",
+    "11",
+    "200905"
+   ],
+   "answer": 3,
+   "explain": "It drops the day.",
+   "topic": "Data"
+  },
+  {
+   "q": "20090511 // 10000 is?",
+   "options": [
+    "2009",
+    "200905",
+    "511",
+    "20"
+   ],
+   "answer": 0,
+   "explain": "It drops month and day.",
+   "topic": "Data"
+  },
+  {
+   "q": "Average of a list of rates?",
+   "options": [
+    "max(r) / 2",
+    "sum(r) / len(r)",
+    "len(r) / sum(r)",
+    "min(r) + max(r)"
+   ],
+   "answer": 1,
+   "explain": "Total divided by count.",
+   "topic": "Data"
+  },
+  {
+   "q": "An index table stores?",
+   "options": [
+    "Every rate twice",
+    "Only the maximum",
+    "Every date as a string value",
+    "Where each year starts"
+   ],
+   "answer": 3,
+   "explain": "It allows direct jumps.",
+   "topic": "Data"
+  },
+  {
+   "q": "Why flip y when plotting?",
+   "options": [
+    "x is negative",
+    "Rates are stored as text",
+    "y grows downward",
+    "Colours invert"
+   ],
+   "answer": 2,
+   "explain": "Higher rates should appear higher.",
+   "topic": "Plotting"
+  },
+  {
+   "q": "Which splits a line into date and value?",
+   "options": [
+    "line.divide_all()",
+    "line.cut()",
+    "line.find()",
+    "line.split()"
+   ],
+   "answer": 3,
+   "explain": "It splits at spaces.",
+   "topic": "Data"
+  },
+  {
+   "q": "setdefault(k, []) does what?",
+   "options": [
+    "Deletes the key",
+    "Creates the list if missing",
+    "Sorts the dict",
+    "Removes both the key and value"
+   ],
+   "answer": 1,
+   "explain": "Then you can append.",
+   "topic": "Data"
+  },
+  {
+   "q": "Why catch a specific exception?",
+   "options": [
+    "To make code longer",
+    "To stop all errors",
+    "To make Python run much faster",
+    "To avoid hiding other bugs"
+   ],
+   "answer": 3,
+   "explain": "Unexpected errors stay visible.",
+   "topic": "Exceptions"
+  },
+  {
+   "q": "Which shows help on a function?",
+   "options": [
+    "info.len",
+    "len?help",
+    "help(len)",
+    "show(len)"
+   ],
+   "answer": 2,
+   "explain": "help prints documentation.",
+   "topic": "Tools"
+  },
+  {
+   "q": "time.time() returns?",
+   "options": [
+    "The time as formatted text",
+    "A calendar grid",
+    "The file size",
+    "Seconds as a number"
+   ],
+   "answer": 3,
+   "explain": "It is used to measure durations.",
+   "topic": "Modules"
+  },
+  {
+   "q": "In sin-wave printing, \"#\" * n does?",
+   "options": [
+    "Adds n to #",
+    "Makes n lines",
+    "Repeats # n times",
+    "Raises an IndexError"
+   ],
+   "answer": 2,
+   "explain": "String repetition.",
+   "topic": "Data"
+  }
+ ]
+}

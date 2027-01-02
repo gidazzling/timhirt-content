@@ -1,0 +1,178 @@
+{
+ "id": "astu-itc-ch5-notes",
+ "kind": "notes",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 5 Notes: Images with cs1media",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "chapters": [
+  {
+   "title": "5.1 Overview",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A picture is a grid of pixels. Each pixel is a tuple (r, g, b) with values from 0 to 255. (255, 0, 0) is red, (0, 0, 0) black and (255, 255, 255) white."
+    },
+    {
+     "t": "p",
+     "x": "In plain words: a photo is a huge table of tiny coloured squares. To edit it, visit each square and change its three numbers."
+    }
+   ]
+  },
+  {
+   "title": "5.2 Basic operations",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "from cs1media import *\n\nimg = load_picture(\"photos/geowi.jpg\")\nw, h = img.size()\nprint(w, h)\nr, g, b = img.get(0, 0)        # x from 0 to w-1, y from 0 to h-1\nimg.set(0, 0, (255, 0, 0))\nimg.show()\n\nblank = create_picture(100, 100, (128, 0, 128))\nblank.show()"
+    }
+   ]
+  },
+  {
+   "title": "5.3 The pixel loop",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Almost every filter visits every pixel with two nested loops."
+    },
+    {
+     "t": "example",
+     "x": "def luma(p):\n    r, g, b = p\n    return int(0.213 * r + 0.715 * g + 0.072 * b)   # perceived brightness\n\ndef black_white(img, threshold):\n    w, h = img.size()\n    for y in range(h):\n        for x in range(w):\n            if luma(img.get(x, y)) > threshold:\n                img.set(x, y, (255, 255, 255))\n            else:\n                img.set(x, y, (0, 0, 0))"
+    },
+    {
+     "t": "p",
+     "x": "For a three-colour poster, use if v > 170 for yellow, elif v < 85 for blue and else for green. Change the limits to taste."
+    }
+   ]
+  },
+  {
+   "title": "5.4 Mirror and paste",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def reflect(img):                      # flip left to right\n    w, h = img.size()\n    for y in range(h):\n        for x in range(w // 2):\n            left = img.get(x, y)\n            right = img.get(w - 1 - x, y)\n            img.set(x, y, right)\n            img.set(w - 1 - x, y, left)\n\ndef paste(canvas, img, x1, y1):        # for collages\n    w, h = img.size()\n    for y in range(h):\n        for x in range(w):\n            canvas.set(x1 + x, y1 + y, img.get(x, y))"
+    },
+    {
+     "t": "p",
+     "x": "reflect swaps the two halves pixel by pixel, which flips the whole image left to right."
+    }
+   ]
+  },
+  {
+   "title": "5.5 Chroma key",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Replace the background colour by measuring the distance between colours."
+    },
+    {
+     "t": "example",
+     "x": "import math\n\ndef dist(c1, c2):\n    r1, g1, b1 = c1\n    r2, g2, b2 = c2\n    return math.sqrt((r1 - r2)**2 + (g1 - g2)**2 + (b1 - b2)**2)\n\ndef chroma(img, key, threshold, new_color):\n    w, h = img.size()\n    for y in range(h):\n        for x in range(w):\n            if dist(img.get(x, y), key) < threshold:\n                img.set(x, y, new_color)"
+    },
+    {
+     "t": "warn",
+     "x": "Lecture 14’s dist uses the green difference twice and leaves out blue. The version above is correct."
+    }
+   ]
+  },
+  {
+   "title": "5.6 Hiding an image",
+   "blocks": [
+    {
+     "t": "list",
+     "x": [
+      "In the colour picture, subtract 1 from every odd red value, so all red values are even.",
+      "For each black pixel of a black-and-white picture of the same size, add 1 to that red value.",
+      "To recover the secret, colour a pixel black if its red value is odd, and white otherwise."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The change of 1 is invisible to the eye. Save the result in a lossless format such as PNG, because JPEG compression alters pixel values and destroys the message."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "f": "What is a pixel?",
+   "b": "One coloured dot of an image"
+  },
+  {
+   "f": "What is RGB?",
+   "b": "Red, green, blue"
+  },
+  {
+   "f": "Range of each value?",
+   "b": "0 to 255"
+  },
+  {
+   "f": "(0,0,0)?",
+   "b": "Black"
+  },
+  {
+   "f": "(255,255,255)?",
+   "b": "White"
+  },
+  {
+   "f": "(255,0,0)?",
+   "b": "Red"
+  },
+  {
+   "f": "Load an image?",
+   "b": "load_picture(file)"
+  },
+  {
+   "f": "New image?",
+   "b": "create_picture(w, h, colour)"
+  },
+  {
+   "f": "Image size?",
+   "b": "img.size()"
+  },
+  {
+   "f": "Read a pixel?",
+   "b": "img.get(x, y)"
+  },
+  {
+   "f": "Write a pixel?",
+   "b": "img.set(x, y, colour)"
+  },
+  {
+   "f": "Display an image?",
+   "b": "img.show()"
+  },
+  {
+   "f": "Largest x?",
+   "b": "width - 1"
+  },
+  {
+   "f": "What is luma?",
+   "b": "Perceived brightness"
+  },
+  {
+   "f": "What is thresholding?",
+   "b": "Splitting pixels by a limit"
+  },
+  {
+   "f": "What is posterising?",
+   "b": "Using only a few colours"
+  },
+  {
+   "f": "What is chroma key?",
+   "b": "Replacing a background colour"
+  },
+  {
+   "f": "Mirror column of x?",
+   "b": "w - 1 - x"
+  },
+  {
+   "f": "Hidden bit is stored in?",
+   "b": "Odd or even red value"
+  },
+  {
+   "f": "Why save as PNG?",
+   "b": "It keeps pixel values exact"
+  }
+ ]
+}

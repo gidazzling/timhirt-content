@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch1-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 1 Practice: Getting started, fundamentals, control flow and functions",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "What is an algorithm?",
+   "options": [
+    "A method of steps",
+    "A kind of runtime error",
+    "A Python type",
+    "A screen prompt"
+   ],
+   "answer": 0,
+   "explain": "An algorithm is the method, the ordered steps.",
+   "topic": "Computing"
+  },
+  {
+   "q": "Which symbol starts a comment?",
+   "options": [
+    "//",
+    "%",
+    "$",
+    "#"
+   ],
+   "answer": 3,
+   "explain": "Python ignores everything after # on a line.",
+   "topic": "Basics"
+  },
+  {
+   "q": "What does print(2 + 3) show?",
+   "options": [
+    "23",
+    "2+3",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "print shows the result of the addition.",
+   "topic": "Basics"
+  },
+  {
+   "q": "Which is a float?",
+   "options": [
+    "2",
+    "\"2.0\"",
+    "True",
+    "2.0"
+   ],
+   "answer": 3,
+   "explain": "2.0 has a decimal point.",
+   "topic": "Types"
+  },
+  {
+   "q": "What type is \"13\"?",
+   "options": [
+    "int",
+    "float",
+    "bool",
+    "str"
+   ],
+   "answer": 3,
+   "explain": "Quotation marks make it text.",
+   "topic": "Types"
+  },
+  {
+   "q": "What does 7 // 5 give?",
+   "options": [
+    "2",
+    "1.4",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "// divides and rounds down.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What does 7 % 5 give?",
+   "options": [
+    "1",
+    "5",
+    "2",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "7 = 1 × 5 + 2, so the remainder is 2.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What does 2 ** 3 give?",
+   "options": [
+    "6",
+    "9",
+    "8",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "2 × 2 × 2 = 8.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What does input() return?",
+   "options": [
+    "An integer",
+    "A float",
+    "A string",
+    "A Boolean"
+   ],
+   "answer": 2,
+   "explain": "input() always gives text, even if digits are typed.",
+   "topic": "Input"
+  },
+  {
+   "q": "Which compares two values?",
+   "options": [
+    "=",
+    ":=",
+    "==",
+    "=>"
+   ],
+   "answer": 2,
+   "explain": "== compares, while = assigns.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "What does 7 / 5 give?",
+   "options": [
+    "1",
+    "1.4",
+    "2",
+    "1.0"
+   ],
+   "answer": 1,
+   "explain": "/ always gives a float.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What is 2 + 3 * 4?",
+   "options": [
+    "14",
+    "20",
+    "24",
+    "11"
+   ],
+   "answer": 0,
+   "explain": "Multiplication comes before addition.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What is \"ab\" * 3?",
+   "options": [
+    "ab3",
+    "aaabbb",
+    "abab",
+    "ababab"
+   ],
+   "answer": 3,
+   "explain": "* repeats a string.",
+   "topic": "Strings"
+  },
+  {
+   "q": "What does int(17.9) give?",
+   "options": [
+    "18",
+    "17.9",
+    "17",
+    "16"
+   ],
+   "answer": 2,
+   "explain": "int() cuts off the decimal part.",
+   "topic": "Conversion"
+  },
+  {
+   "q": "Which name is valid?",
+   "options": [
+    "1_total",
+    "total_1",
+    "def",
+    "my-total"
+   ],
+   "answer": 1,
+   "explain": "Names cannot start with a digit, be keywords or contain a hyphen.",
+   "topic": "Variables"
+  },
+  {
+   "q": "A missing colon after if is which error?",
+   "options": [
+    "Syntax",
+    "Runtime",
+    "Semantic",
+    "Logical"
+   ],
+   "answer": 0,
+   "explain": "The code breaks a grammar rule, so it cannot start.",
+   "topic": "Errors"
+  },
+  {
+   "q": "10 / 0 causes which kind of error?",
+   "options": [
+    "Syntax",
+    "Runtime",
+    "Semantic",
+    "Comment"
+   ],
+   "answer": 1,
+   "explain": "The error happens while the program is running.",
+   "topic": "Errors"
+  },
+  {
+   "q": "n = 17, then n = n + 1. What is n?",
+   "options": [
+    "18",
+    "17",
+    "1",
+    "19"
+   ],
+   "answer": 0,
+   "explain": "The right side, 17 + 1, is computed first.",
+   "topic": "Variables"
+  },
+  {
+   "q": "How many numbers does range(4) give?",
+   "options": [
+    "3",
+    "5",
+    "2",
+    "4"
+   ],
+   "answer": 3,
+   "explain": "range(4) gives 0, 1, 2, 3.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What is list(range(2, 6))?",
+   "options": [
+    "[2, 3, 4, 5, 6]",
+    "[2, 3, 4, 5]",
+    "[3, 4, 5, 6]",
+    "[2, 4, 6, 8]"
+   ],
+   "answer": 1,
+   "explain": "range stops before the end value.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What does break do?",
+   "options": [
+    "Leaves the loop",
+    "Skips one round",
+    "Restarts it",
+    "Does nothing"
+   ],
+   "answer": 0,
+   "explain": "break exits the nearest loop.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What does continue do?",
+   "options": [
+    "Leaves the loop",
+    "Ends the whole program",
+    "Repeats forever",
+    "Skips to next round"
+   ],
+   "answer": 3,
+   "explain": "continue jumps to the next repetition.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What does True and False give?",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "Error"
+   ],
+   "answer": 1,
+   "explain": "and needs both sides to be True.",
+   "topic": "Logic"
+  },
+  {
+   "q": "What does not False give?",
+   "options": [
+    "True",
+    "False",
+    "None",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "not reverses the truth value.",
+   "topic": "Logic"
+  },
+  {
+   "q": "Which keyword defines a function?",
+   "options": [
+    "fun",
+    "func",
+    "define",
+    "def"
+   ],
+   "answer": 3,
+   "explain": "Functions are defined with def.",
+   "topic": "Functions"
+  },
+  {
+   "q": "A function with no return gives",
+   "options": [
+    "0",
+    "False",
+    "\"\"",
+    "None"
+   ],
+   "answer": 3,
+   "explain": "Without return the result is None.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Where are parameters written?",
+   "options": [
+    "In the definition",
+    "Only inside the call",
+    "After return",
+    "In a comment"
+   ],
+   "answer": 0,
+   "explain": "Parameters are the names in the definition; arguments go in the call.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Which module has sqrt?",
+   "options": [
+    "math",
+    "random",
+    "sys",
+    "time"
+   ],
+   "answer": 0,
+   "explain": "sqrt belongs to the math module.",
+   "topic": "Modules"
+  },
+  {
+   "q": "What does pass do?",
+   "options": [
+    "Ends the loop",
+    "Returns a value",
+    "Nothing at all",
+    "Skips a file"
+   ],
+   "answer": 2,
+   "explain": "pass is a placeholder that does nothing.",
+   "topic": "Basics"
+  },
+  {
+   "q": "score = 90. Tests: >= 50 Pass, elif >= 85 Top. Output?",
+   "options": [
+    "Top",
+    "Pass",
+    "Both",
+    "Nothing"
+   ],
+   "answer": 1,
+   "explain": "The first true branch runs, and 90 >= 50 is tested first.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "What is 17 // 5 * 5 + 17 % 5?",
+   "options": [
+    "17",
+    "15",
+    "19",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "3 × 5 + 2 = 17.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What is list(range(10, 0, -3))?",
+   "options": [
+    "[10, 7, 4]",
+    "[10, 7, 4, 1]",
+    "[7, 4, 1, 0]",
+    "[10, 7, 4, 0]"
+   ],
+   "answer": 1,
+   "explain": "It counts down by 3 and stops before 0.",
+   "topic": "Loops"
+  },
+  {
+   "q": "n = 1; while n < 100: n *= 2. Final n?",
+   "options": [
+    "128",
+    "64",
+    "100",
+    "256"
+   ],
+   "answer": 0,
+   "explain": "n doubles 1, 2, 4 ... until 128, which is not below 100.",
+   "topic": "Loops"
+  },
+  {
+   "q": "total = 0; add i for i in range(1, 5). Total?",
+   "options": [
+    "15",
+    "10",
+    "6",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "1 + 2 + 3 + 4 = 10.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What is 2 ** 3 ** 2?",
+   "options": [
+    "64",
+    "512",
+    "4096",
+    "81"
+   ],
+   "answer": 1,
+   "explain": "** is applied from the right: 2 ** 9 = 512.",
+   "topic": "Operators"
+  },
+  {
+   "q": "What is 0.1 + 0.2 == 0.3?",
+   "options": [
+    "True",
+    "None",
+    "False",
+    "Error"
+   ],
+   "answer": 2,
+   "explain": "Floats are approximate.",
+   "topic": "Floats"
+  },
+  {
+   "q": "def f(a, b=2): return a * b. What is f(3)?",
+   "options": [
+    "3",
+    "6",
+    "9",
+    "Error"
+   ],
+   "answer": 1,
+   "explain": "b takes its default 2, so 3 × 2 = 6.",
+   "topic": "Functions"
+  },
+  {
+   "q": "a = 99. A function prints a, then sets a = 77. Calling it gives",
+   "options": [
+    "99",
+    "77",
+    "An error",
+    "Nothing at all"
+   ],
+   "answer": 2,
+   "explain": "The assignment makes a local in the whole function, so print fails.",
+   "topic": "Scope"
+  },
+  {
+   "q": "x = 5; def g(): x = 1. After g(), x is",
+   "options": [
+    "1",
+    "None",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "The x inside g is a separate local variable.",
+   "topic": "Scope"
+  },
+  {
+   "q": "x = 7; 0 <= x < 10 gives",
+   "options": [
+    "False",
+    "7",
+    "Error",
+    "True"
+   ],
+   "answer": 3,
+   "explain": "7 is at least 0 and below 10.",
+   "topic": "Conditions"
+  }
+ ]
+}

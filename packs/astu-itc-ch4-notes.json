@@ -1,0 +1,232 @@
+{
+ "id": "astu-itc-ch4-notes",
+ "kind": "notes",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 4 Notes: Objects and graphics",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "chapters": [
+  {
+   "title": "4.1 Overview",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "An object has state (data) and actions (methods). A class is the blueprint, and each object made from it is an instance. With cs1graphics you draw by creating shape objects and calling their methods."
+    },
+    {
+     "t": "p",
+     "x": "In plain words: a class is like a house plan and an object is a house built from it. Two circles follow the same plan but can have different colours. Drawing takes three steps: create the shape, set how it looks, add it to the canvas."
+    }
+   ]
+  },
+  {
+   "title": "4.2 Canvas and first shapes",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The point (0, 0) is the top left corner. x grows to the right and y grows downward."
+    },
+    {
+     "t": "example",
+     "x": "from cs1graphics import *\n\npaper = Canvas(300, 200, \"skyBlue\", \"My World\")   # width, height, colour, title\n\nsun = Circle(30, Point(250, 50))                  # radius, centre\nsun.setFillColor(\"yellow\")\npaper.add(sun)                                    # nothing shows until added"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Shape or class",
+       "Typical creation"
+      ],
+      [
+       "Circle",
+       "Circle(radius, Point(x, y))"
+      ],
+      [
+       "Square",
+       "Square(size, Point(x, y))"
+      ],
+      [
+       "Rectangle",
+       "Rectangle(width, height, Point(x, y))"
+      ],
+      [
+       "Polygon",
+       "Polygon(Point(..), Point(..), Point(..))"
+      ],
+      [
+       "Path (connected lines)",
+       "Path(Point(..), Point(..))"
+      ],
+      [
+       "Text",
+       "Text(\"Hello\", 14) then moveTo(x, y)"
+      ],
+      [
+       "Layer (a group)",
+       "Layer() then add(shape)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "For circles, squares and rectangles the point is the centre."
+    }
+   ]
+  },
+  {
+   "title": "4.3 Common methods",
+   "blocks": [
+    {
+     "t": "list",
+     "x": [
+      "setFillColor(c), setBorderColor(c) and setBorderWidth(w) change appearance.",
+      "move(dx, dy) moves relative to where the shape is. moveTo(x, y) moves to a position.",
+      "setDepth(d) controls overlap. The default is 50, and a smaller depth is drawn in front.",
+      "rotate(angle) turns clockwise in degrees, scale(factor) resizes and flip(angle) mirrors.",
+      "adjustReference(dx, dy) moves the point used for rotating and scaling.",
+      "clone() makes a copy. You must add the copy to the canvas."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4.4 A house and a tree",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "grass = Rectangle(300, 80, Point(150, 160))\ngrass.setFillColor(\"green\")\ngrass.setDepth(75)                # behind everything else\npaper.add(grass)\n\nfacade = Square(60, Point(140, 130))\nfacade.setFillColor(\"white\")\npaper.add(facade)\n\nroof = Polygon(Point(105, 105), Point(175, 105), Point(140, 70))\nroof.setFillColor(\"red\")\nroof.setDepth(30)                 # in front of the facade\npaper.add(roof)\n\ntree = Polygon(Point(50, 80), Point(30, 140), Point(70, 140))\ntree.setFillColor(\"darkGreen\")\npaper.add(tree)\n\ntree2 = tree.clone()\ntree2.move(180, 10)\npaper.add(tree2)"
+    }
+   ]
+  },
+  {
+   "title": "4.5 Layers and animation",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A layer moves several shapes as one. Animation is many small moves with short pauses."
+    },
+    {
+     "t": "example",
+     "x": "from time import sleep\n\ncar = Layer()\nbody = Rectangle(70, 30, Point(0, -25))\nbody.setFillColor(\"blue\")\nbody.setDepth(60)                 # behind the wheels\ncar.add(body)\nfor x in (-20, 20):\n    wheel = Circle(10, Point(x, -10))\n    wheel.setFillColor(\"black\")\n    car.add(wheel)\ncar.moveTo(40, 190)\ncar.setDepth(20)\npaper.add(car)\n\nfor step in range(50):\n    car.move(4, 0)\n    sleep(0.05)"
+    }
+   ]
+  },
+  {
+   "title": "4.6 Mouse events",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "cue = paper.wait()                # pause until the user does something\nball = Circle(10, cue.getMouseLocation())\nball.setFillColor(\"orange\")\npaper.add(ball)"
+    }
+   ]
+  },
+  {
+   "title": "4.7 Shared objects",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "sun = Circle(30)\nsun.setFillColor(\"darkOrange\")\nmoon = sun                        # a second name, not a copy\nmoon.setFillColor(\"wheat\")\nprint(sun.getFillColor())         # the sun is now wheat too"
+    },
+    {
+     "t": "p",
+     "x": "Use clone() when you need a separate object."
+    }
+   ]
+  },
+  {
+   "title": "4.8 Sunrise animation with changing colour",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "To blend two colours, move each of red, green and blue part of the way. t runs from 0 (first colour) to 1 (second)."
+    },
+    {
+     "t": "example",
+     "x": "import math\nfrom time import sleep\nfrom cs1graphics import *\n\ndef mix(c1, c2, t):\n    return tuple(round(a + (b - a) * t) for a, b in zip(c1, c2))\n\nsky = Canvas(400, 300)\nsun = Circle(30, Point(30, 330))\nsky.add(sun)\n\nfor angle in range(181):\n    rad = math.radians(angle)\n    height = math.sin(rad)                 # 0 at the horizon, 1 at noon\n    sun.moveTo(200 - 170 * math.cos(rad), 330 - 300 * height)\n    sun.setFillColor(mix((255, 100, 0), (255, 255, 0), height))\n    sky.setBackgroundColor(mix((60, 60, 80), (135, 206, 235), height))\n    sleep(0.03)"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "f": "What is a class?",
+   "b": "A blueprint for objects"
+  },
+  {
+   "f": "What is an instance?",
+   "b": "An object made from a class"
+  },
+  {
+   "f": "Where is (0,0)?",
+   "b": "Top left corner"
+  },
+  {
+   "f": "Which way does y grow?",
+   "b": "Downward"
+  },
+  {
+   "f": "Make a canvas?",
+   "b": "Canvas(width, height, colour, title)"
+  },
+  {
+   "f": "Make a circle?",
+   "b": "Circle(radius, Point(x, y))"
+  },
+  {
+   "f": "Make a rectangle?",
+   "b": "Rectangle(width, height, Point(x, y))"
+  },
+  {
+   "f": "Show a shape?",
+   "b": "canvas.add(shape)"
+  },
+  {
+   "f": "Fill colour?",
+   "b": "setFillColor()"
+  },
+  {
+   "f": "Border colour?",
+   "b": "setBorderColor()"
+  },
+  {
+   "f": "Relative movement?",
+   "b": "move(dx, dy)"
+  },
+  {
+   "f": "Absolute movement?",
+   "b": "moveTo(x, y)"
+  },
+  {
+   "f": "Which depth is in front?",
+   "b": "The smaller one"
+  },
+  {
+   "f": "Default depth?",
+   "b": "50"
+  },
+  {
+   "f": "Copy a shape?",
+   "b": "clone()"
+  },
+  {
+   "f": "Group shapes?",
+   "b": "Layer()"
+  },
+  {
+   "f": "Wait for the user?",
+   "b": "canvas.wait()"
+  },
+  {
+   "f": "Mouse position?",
+   "b": "getMouseLocation()"
+  },
+  {
+   "f": "Resize a shape?",
+   "b": "scale(factor)"
+  },
+  {
+   "f": "Turn a shape?",
+   "b": "rotate(angle)"
+  }
+ ]
+}

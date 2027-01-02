@@ -1,0 +1,362 @@
+{
+ "id": "astu-itc-ch1-notes",
+ "kind": "notes",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 1 Notes: Getting started, fundamentals, control flow and functions",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "chapters": [
+  {
+   "title": "1.1 Programs and algorithms",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A computer does exactly what you tell it. An algorithm is the method for solving a problem; a program is that method written in a language such as Python."
+    },
+    {
+     "t": "list",
+     "x": [
+      "Understand the input and output",
+      "Break the problem into smaller parts",
+      "Write pseudocode",
+      "Code and test one small change at a time"
+     ]
+    },
+    {
+     "t": "example",
+     "x": "To add 1 to 100, compute 100 * 101 // 2 instead of doing 99 additions."
+    }
+   ]
+  },
+  {
+   "title": "1.2 First program and errors",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "print() shows output. A comment starts with # and is ignored. The >>> prompt runs one line at a time."
+    },
+    {
+     "t": "example",
+     "x": "print(\"Hello, ASTU!\")"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Error",
+       "When",
+       "Example"
+      ],
+      [
+       "Syntax",
+       "Before running",
+       "missing colon"
+      ],
+      [
+       "Runtime",
+       "While running",
+       "10 / 0"
+      ],
+      [
+       "Semantic",
+       "No message, wrong result",
+       "+ instead of *"
+      ]
+     ]
+    },
+    {
+     "t": "tip",
+     "x": "Read an error message from the bottom up."
+    }
+   ]
+  },
+  {
+   "title": "1.3 Types and variables",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every value is an object with a type. A variable is a name that refers to an object."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Type",
+       "Example"
+      ],
+      [
+       "int",
+       "13"
+      ],
+      [
+       "float",
+       "3.14"
+      ],
+      [
+       "complex",
+       "3 + 6j"
+      ],
+      [
+       "str",
+       "\"Adama\""
+      ],
+      [
+       "bool",
+       "True"
+      ],
+      [
+       "NoneType",
+       "None"
+      ]
+     ]
+    },
+    {
+     "t": "example",
+     "x": "n = 17\nn = n + 1   # n is now 18"
+    },
+    {
+     "t": "warn",
+     "x": "= assigns a value. == compares two values. Names are case-sensitive and cannot start with a digit."
+    }
+   ]
+  },
+  {
+   "title": "1.4 Operators",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Operator",
+       "Meaning",
+       "Example"
+      ],
+      [
+       "/",
+       "division",
+       "7 / 5 = 1.4"
+      ],
+      [
+       "//",
+       "floor division",
+       "7 // 5 = 1"
+      ],
+      [
+       "%",
+       "remainder",
+       "7 % 5 = 2"
+      ],
+      [
+       "**",
+       "power",
+       "2 ** 10 = 1024"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Order: parentheses, then **, then * / // %, then + -. Strings can be joined with + and repeated with *."
+    },
+    {
+     "t": "formula",
+     "x": "a = (a // b) × b + (a % b)"
+    }
+   ]
+  },
+  {
+   "title": "1.5 Input, conversion and math",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "input() always returns a string. Convert it with int() or float() before arithmetic."
+    },
+    {
+     "t": "example",
+     "x": "age = int(input(\"Your age: \"))\nprint(f\"Next year: {age + 1}\")"
+    },
+    {
+     "t": "example",
+     "x": "import math\nmath.sqrt(16)   # 4.0"
+    },
+    {
+     "t": "warn",
+     "x": "int(17.9) gives 17: it cuts off and does not round. Floats are approximate, so compare with math.isclose()."
+    }
+   ]
+  },
+  {
+   "title": "1.6 Conditions",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Comparisons give True or False. Combine them with and, or, not. In if / elif / else only the first true branch runs."
+    },
+    {
+     "t": "example",
+     "x": "if score >= 85:\n    print(\"Excellent\")\nelif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")"
+    },
+    {
+     "t": "warn",
+     "x": "Blocks need a colon and consistent indentation."
+    }
+   ]
+  },
+  {
+   "title": "1.7 Loops",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "for repeats over a sequence. while repeats as long as a condition is true."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Call",
+       "Numbers"
+      ],
+      [
+       "range(4)",
+       "0, 1, 2, 3"
+      ],
+      [
+       "range(2, 6)",
+       "2, 3, 4, 5"
+      ],
+      [
+       "range(10, 0, -3)",
+       "10, 7, 4, 1"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "x": [
+      "break leaves the loop",
+      "continue skips to the next repetition",
+      "pass does nothing"
+     ]
+    },
+    {
+     "t": "warn",
+     "x": "A while loop whose condition never becomes false runs forever."
+    }
+   ]
+  },
+  {
+   "title": "1.8 Functions and scope",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "def names a block of code for reuse. Parameters are in the definition; arguments are passed in the call. return sends a value back; without it the result is None."
+    },
+    {
+     "t": "example",
+     "x": "def double(x, times=2):\n    return x * times"
+    },
+    {
+     "t": "p",
+     "x": "A variable assigned inside a function is local. global makes a name refer to the global variable. Functions can be passed to other functions."
+    },
+    {
+     "t": "tip",
+     "x": "print only shows a value; return lets the program use it."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "f": "What is an algorithm?",
+   "b": "A method of steps that solves a problem"
+  },
+  {
+   "f": "What is a program?",
+   "b": "An algorithm written in a programming language"
+  },
+  {
+   "f": "What is pseudocode?",
+   "b": "Steps written in plain words"
+  },
+  {
+   "f": "How does a comment start?",
+   "b": "With #"
+  },
+  {
+   "f": "Three kinds of errors?",
+   "b": "Syntax, runtime, semantic"
+  },
+  {
+   "f": "Which error gives no message?",
+   "b": "Semantic"
+  },
+  {
+   "f": "What is a variable?",
+   "b": "A name that refers to an object"
+  },
+  {
+   "f": "= versus ==?",
+   "b": "Assign versus compare"
+  },
+  {
+   "f": "Type of 3.0?",
+   "b": "float"
+  },
+  {
+   "f": "What does // do?",
+   "b": "Floor division"
+  },
+  {
+   "f": "What does % give?",
+   "b": "The remainder"
+  },
+  {
+   "f": "What does ** do?",
+   "b": "Raises to a power"
+  },
+  {
+   "f": "What does input() return?",
+   "b": "A string"
+  },
+  {
+   "f": "int(17.9)?",
+   "b": "17"
+  },
+  {
+   "f": "Which branch runs in if/elif/else?",
+   "b": "Only the first true one"
+  },
+  {
+   "f": "range(3) gives?",
+   "b": "0, 1, 2"
+  },
+  {
+   "f": "When use while?",
+   "b": "To repeat while a condition is true"
+  },
+  {
+   "f": "What does break do?",
+   "b": "Leaves the loop"
+  },
+  {
+   "f": "What does continue do?",
+   "b": "Skips to the next repetition"
+  },
+  {
+   "f": "What does pass do?",
+   "b": "Nothing"
+  },
+  {
+   "f": "Parameter versus argument?",
+   "b": "Name in the definition versus value in the call"
+  },
+  {
+   "f": "Function without return gives?",
+   "b": "None"
+  },
+  {
+   "f": "What is a local variable?",
+   "b": "One that exists only inside a function call"
+  }
+ ]
+}

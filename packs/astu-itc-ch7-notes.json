@@ -1,0 +1,274 @@
+{
+ "id": "astu-itc-ch7-notes",
+ "kind": "notes",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 7 Notes: Errors, modules, classes and data",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "chapters": [
+  {
+   "title": "7.1 Overview",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Real programs must survive bad input, be split into parts and handle large data."
+    },
+    {
+     "t": "p",
+     "x": "In plain words: try means “attempt this”, and except means “if it goes wrong, do this instead of crashing”. A module is a file of code you can borrow from."
+    }
+   ]
+  },
+  {
+   "title": "7.2 Exceptions",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def read_int(prompt):\n    while True:\n        try:\n            return int(input(prompt))\n        except ValueError:\n            print(\"Please type a whole number.\")\n\ntry:\n    with open(\"stock.txt\") as f:\n        text = f.read()\nexcept FileNotFoundError:\n    text = \"\"\nfinally:\n    print(\"done\")          # runs either way"
+    },
+    {
+     "t": "p",
+     "x": "Common errors are NameError, TypeError, ValueError, IndexError, KeyError and ZeroDivisionError. Catch the specific one you expect."
+    }
+   ]
+  },
+  {
+   "title": "7.3 Modules",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Any .py file is a module. If geometry.py defines area, another file can use it."
+    },
+    {
+     "t": "example",
+     "x": "# geometry.py\ndef area(r):\n    return 3.14159 * r * r\n\nif __name__ == \"__main__\":    # runs only when this file is run directly\n    print(area(1))"
+    },
+    {
+     "t": "example",
+     "x": "import geometry\nfrom random import randint\n\nprint(geometry.area(2))\nprint(randint(2, 20))         # both ends included"
+    }
+   ]
+  },
+  {
+   "title": "7.4 Classes",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "class Student:\n    def __init__(self, name, score=0):   # runs when an object is created\n        self.name = name\n        self.score = score\n\n    def passed(self):\n        return self.score >= 50\n\n    def __str__(self):\n        return f\"{self.name}: {self.score}\"\n\ns = Student(\"Hana\", 91)\nprint(s, s.passed())          # Hana: 91 True"
+    },
+    {
+     "t": "p",
+     "x": "self is the object the method was called on. Robot and Circle are classes like this, written by someone else."
+    }
+   ]
+  },
+  {
+   "title": "7.5 Case study: exchange rates",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The folder data holds 1994.txt to 2009.txt. Each line is a date and the price of 1 won in US dollars, such as 2009/05/11 0.00080110. Taking 1 / value gives won per dollar, about 1248.28."
+    },
+    {
+     "t": "example",
+     "x": "def load_rates(first=1994, last=2009):\n    data = []\n    for year in range(first, last + 1):\n        with open(f\"data/{year}.txt\") as f:\n            for line in f:\n                date, value = line.split()\n                y, m, d = date.split(\"/\")\n                key = int(y) * 10000 + int(m) * 100 + int(d)\n                data.append((key, 1 / float(value)))\n    return data\n\ndata = load_rates()\nprint(\"Minimum:\", min(data, key=lambda t: t[1]))\nprint(\"Maximum:\", max(data, key=lambda t: t[1]))\n\nby_month = {}\nfor key, rate in data:\n    by_month.setdefault(key // 100, []).append(rate)    # key like 200905\n\nfor month in sorted(by_month):\n    rates = by_month[month]\n    print(month, round(min(rates)), round(max(rates)), round(sum(rates) / len(rates)))"
+    },
+    {
+     "t": "p",
+     "x": "For yearly averages, group by key // 10000 instead."
+    }
+   ]
+  },
+  {
+   "title": "7.6 Plotting the monthly range",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "import cs1media\n\nX_STEP, Y_STEP, LOW, HIGH = 5, 0.5, 700, 2000\nmonths = sorted(by_month)\nw = len(months) * X_STEP\nh = int((HIGH - LOW) * Y_STEP)\np = cs1media.create_picture(w, h, (255, 255, 255))\n\ndef to_y(rate):                      # y grows downward, so flip it\n    y = h - 1 - int((rate - LOW) * Y_STEP)\n    return max(0, min(h - 1, y))\n\nfor won in range(LOW, HIGH, 100):    # horizontal grid\n    for x in range(w):\n        p.set(x, to_y(won), (128, 128, 128))\n\nfor i, month in enumerate(months):\n    rates = by_month[month]\n    for y in range(to_y(max(rates)), to_y(min(rates)) + 1):\n        p.set(i * X_STEP, y, (255, 0, 0))\n        p.set(i * X_STEP + 1, y, (255, 0, 0))   # 2 pixels wide, easier to see\np.show()"
+    }
+   ]
+  },
+  {
+   "title": "7.7 An index table",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "To jump straight to a year, record where each year starts."
+    },
+    {
+     "t": "example",
+     "x": "start = {}\nfor i, (key, rate) in enumerate(data):\n    start.setdefault(key // 10000, i)\n\ndef year_data(year):\n    begin = start[year]\n    end = start.get(year + 1, len(data))\n    return data[begin:end]"
+    }
+   ]
+  },
+  {
+   "title": "7.8 Returning values, and what swap cannot do",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def student():\n    return \"Hana\", 1234        # two values, packed into a tuple\n\nname, student_id = student()   # unpacked into two variables\n\ndef swap(a, b):\n    a, b = b, a                # only the local names are swapped\n\nx, y = 33, 555\nswap(x, y)\nprint(x, y)                    # still 33 555\nx, y = y, x                    # this really swaps them"
+    },
+    {
+     "t": "p",
+     "x": "A function with no return gives back None. Type help(len) to read about any function."
+    }
+   ]
+  },
+  {
+   "title": "7.9 A sine wave made of text",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "sin gives values from -1 to 1. Multiplying by 40 and adding 40 turns them into 0 to 80 characters."
+    },
+    {
+     "t": "example",
+     "x": "import math\n\nfor i in range(41):\n    angle = 2 * math.pi * i / 40\n    print(\"#\" * int(40 * math.sin(angle) + 40))"
+    }
+   ]
+  },
+  {
+   "title": "7.10 Triangle inequality",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def check_triangle(a, b, c):\n    return a + b > c and b + c > a and c + a > b\n\nwhile True:\n    a, b, c = [float(x) for x in input(\"Three sides: \").split()]\n    print(a, b, c, check_triangle(a, b, c))\n    if input(\"Again? (yes/no) \") != \"yes\":\n        break"
+    }
+   ]
+  },
+  {
+   "title": "7.11 Raising your own errors",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"age cannot be negative\")\n    return age\n\ntry:\n    set_age(-1)\nexcept ValueError as error:\n    print(\"Problem:\", error)"
+    }
+   ]
+  },
+  {
+   "title": "7.12 Command line arguments",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Save this as greet.py and run python greet.py Hana Bekele."
+    },
+    {
+     "t": "example",
+     "x": "import sys\n\nfor name in sys.argv[1:]:      # sys.argv[0] is the file name\n    print(\"Hello\", name)"
+    }
+   ]
+  },
+  {
+   "title": "7.13 Useful standard modules",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "import os, time, calendar\nfrom datetime import date\n\nprint(os.getcwd())             # current folder\nprint(os.listdir(\".\"))         # files in it\nstart = time.time()\ntime.sleep(1)\nprint(time.time() - start)     # about 1.0 seconds\nprint(date.today())\nprint(calendar.month(2027, 1))"
+    },
+    {
+     "t": "p",
+     "x": "dir(os) lists the names inside a module."
+    }
+   ]
+  },
+  {
+   "title": "7.14 Packages",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A package is a folder of modules. Suppose you have this layout next to your program:"
+    },
+    {
+     "t": "example",
+     "x": "shapes/\n    __init__.py      (can be empty)\n    circle.py        (defines area)"
+    },
+    {
+     "t": "example",
+     "x": "from shapes import circle\nprint(circle.area(2))"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "f": "What is an exception?",
+   "b": "An error while running"
+  },
+  {
+   "f": "What does try hold?",
+   "b": "Code that may fail"
+  },
+  {
+   "f": "What does except hold?",
+   "b": "The handling code"
+  },
+  {
+   "f": "When does finally run?",
+   "b": "Always"
+  },
+  {
+   "f": "int(\"abc\") raises?",
+   "b": "ValueError"
+  },
+  {
+   "f": "Missing key raises?",
+   "b": "KeyError"
+  },
+  {
+   "f": "Bad index raises?",
+   "b": "IndexError"
+  },
+  {
+   "f": "Raise your own error?",
+   "b": "raise"
+  },
+  {
+   "f": "What is a module?",
+   "b": "A .py file"
+  },
+  {
+   "f": "What is a package?",
+   "b": "A folder of modules"
+  },
+  {
+   "f": "randint(2,20) includes?",
+   "b": "Both ends"
+  },
+  {
+   "f": "What is a class?",
+   "b": "A blueprint for objects"
+  },
+  {
+   "f": "What is __init__?",
+   "b": "Runs when an object is made"
+  },
+  {
+   "f": "What is self?",
+   "b": "The current object"
+  },
+  {
+   "f": "What does __str__ set?",
+   "b": "The printed text"
+  },
+  {
+   "f": "Where are program arguments?",
+   "b": "sys.argv"
+  },
+  {
+   "f": "Several return values form a?",
+   "b": "Tuple"
+  },
+  {
+   "f": "How to group by month?",
+   "b": "key // 100"
+  },
+  {
+   "f": "How to group by year?",
+   "b": "key // 10000"
+  },
+  {
+   "f": "List a module's names?",
+   "b": "dir(module)"
+  }
+ ]
+}

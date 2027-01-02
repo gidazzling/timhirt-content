@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch5-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 5 Practice: Images with cs1media",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "What is a pixel?",
+   "options": [
+    "A folder of many images",
+    "A drawing tool",
+    "One dot of an image",
+    "A colour name"
+   ],
+   "answer": 2,
+   "explain": "Images are grids of pixels.",
+   "topic": "Pixels"
+  },
+  {
+   "q": "How many values make an RGB colour?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "Red, green and blue.",
+   "topic": "Colour"
+  },
+  {
+   "q": "What is the largest channel value?",
+   "options": [
+    "256",
+    "100",
+    "1000",
+    "255"
+   ],
+   "answer": 3,
+   "explain": "Values run 0 to 255.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which is black?",
+   "options": [
+    "(255, 255, 255)",
+    "(255, 0, 0)",
+    "(0, 0, 0)",
+    "(0, 0, 255)"
+   ],
+   "answer": 2,
+   "explain": "No light in any channel.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which is white?",
+   "options": [
+    "(255, 255, 255)",
+    "(0, 0, 0)",
+    "(128, 128, 128)",
+    "(255, 255, 0)"
+   ],
+   "answer": 0,
+   "explain": "All channels are full.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which is red?",
+   "options": [
+    "(0, 255, 0)",
+    "(255, 0, 0)",
+    "(0, 0, 255)",
+    "(0, 0, 0)"
+   ],
+   "answer": 1,
+   "explain": "Only red is on.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which is green?",
+   "options": [
+    "(255, 0, 0)",
+    "(0, 255, 0)",
+    "(0, 0, 255)",
+    "(255, 0, 255)"
+   ],
+   "answer": 1,
+   "explain": "Only green is on.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which is yellow?",
+   "options": [
+    "(0, 255, 255)",
+    "(255, 0, 255)",
+    "(255, 255, 0)",
+    "(0, 0, 255)"
+   ],
+   "answer": 2,
+   "explain": "Red plus green.",
+   "topic": "Colour"
+  },
+  {
+   "q": "Which loads a photo?",
+   "options": [
+    "load_picture()",
+    "open_image()",
+    "read_photo()",
+    "take_picture()"
+   ],
+   "answer": 0,
+   "explain": "It reads an image file.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Which makes a blank image?",
+   "options": [
+    "new_photo()",
+    "blank_image()",
+    "create_picture()",
+    "create_empty_image()"
+   ],
+   "answer": 2,
+   "explain": "It takes size and colour.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What does img.size() give?",
+   "options": [
+    "File size in bytes",
+    "Width and height",
+    "Number of colours",
+    "Only the width"
+   ],
+   "answer": 1,
+   "explain": "It returns two values.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Which reads a pixel?",
+   "options": [
+    "img.pixel_at()",
+    "img.pixel()",
+    "img.load(y)",
+    "img.get(x, y)"
+   ],
+   "answer": 3,
+   "explain": "get returns the colour.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Which changes a pixel?",
+   "options": [
+    "img.set(x, y, c)",
+    "img.put(c)",
+    "img.paint_at(x, y)",
+    "img.paint(y)"
+   ],
+   "answer": 0,
+   "explain": "set writes a colour.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Which displays the image?",
+   "options": [
+    "img.view_now()",
+    "img.open()",
+    "img.print()",
+    "img.show()"
+   ],
+   "answer": 3,
+   "explain": "show opens the picture.",
+   "topic": "Functions"
+  },
+  {
+   "q": "Largest valid x if width is w?",
+   "options": [
+    "w",
+    "w + 1",
+    "0",
+    "w - 1"
+   ],
+   "answer": 3,
+   "explain": "Counting starts at 0.",
+   "topic": "Indexing"
+  },
+  {
+   "q": "Pixels in a 100 × 100 image?",
+   "options": [
+    "10000",
+    "200",
+    "100000",
+    "100"
+   ],
+   "answer": 0,
+   "explain": "100 × 100.",
+   "topic": "Pixels"
+  },
+  {
+   "q": "What visits every pixel?",
+   "options": [
+    "One if statement",
+    "A single print",
+    "A dictionary key",
+    "Two nested loops"
+   ],
+   "answer": 3,
+   "explain": "One loop for rows, one for columns.",
+   "topic": "Loops"
+  },
+  {
+   "q": "Which channel weighs most in luma?",
+   "options": [
+    "Green",
+    "Red",
+    "Blue",
+    "All equal"
+   ],
+   "answer": 0,
+   "explain": "Its weight is 0.715.",
+   "topic": "Luma"
+  },
+  {
+   "q": "Which channel weighs least in luma?",
+   "options": [
+    "Red",
+    "Green",
+    "Blue",
+    "All equal"
+   ],
+   "answer": 2,
+   "explain": "Its weight is 0.072.",
+   "topic": "Luma"
+  },
+  {
+   "q": "Luma of black is?",
+   "options": [
+    "0",
+    "255",
+    "128",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "All channels are zero.",
+   "topic": "Luma"
+  },
+  {
+   "q": "In black and white, above threshold means?",
+   "options": [
+    "Black",
+    "Red",
+    "Unchanged",
+    "White"
+   ],
+   "answer": 3,
+   "explain": "Bright pixels turn white.",
+   "topic": "Threshold"
+  },
+  {
+   "q": "A three-colour poster needs how many limits?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "Two limits make three ranges.",
+   "topic": "Poster"
+  },
+  {
+   "q": "Mirror partner of x in width w?",
+   "options": [
+    "w + x - 1",
+    "w - 1 - x",
+    "x - 1",
+    "w + x"
+   ],
+   "answer": 1,
+   "explain": "It counts from the other edge.",
+   "topic": "Mirror"
+  },
+  {
+   "q": "With w = 10, partner of x = 0?",
+   "options": [
+    "10",
+    "0",
+    "1",
+    "9"
+   ],
+   "answer": 3,
+   "explain": "10 - 1 - 0.",
+   "topic": "Mirror"
+  },
+  {
+   "q": "Why loop x only to w // 2 when swapping?",
+   "options": [
+    "The loop would never end at all",
+    "Each swap handles two pixels",
+    "Images are half empty",
+    "To save the colours"
+   ],
+   "answer": 1,
+   "explain": "A full loop would swap back.",
+   "topic": "Mirror"
+  },
+  {
+   "q": "Pasting at (x1, y1) writes to?",
+   "options": [
+    "(x - x1, y - y1)",
+    "(x1, y1) only",
+    "(x1 + x, y1 + y)",
+    "(x * x1, y * y1)"
+   ],
+   "answer": 2,
+   "explain": "Offsets are added.",
+   "topic": "Collage"
+  },
+  {
+   "q": "Chroma key replaces?",
+   "options": [
+    "Only pixels on the image border",
+    "Pixels near a chosen colour",
+    "Only the border pixels",
+    "Only black pixels"
+   ],
+   "answer": 1,
+   "explain": "It tests colour distance.",
+   "topic": "Chroma"
+  },
+  {
+   "q": "Colour distance uses which channels?",
+   "options": [
+    "All three",
+    "Red only",
+    "Green twice",
+    "Blue only"
+   ],
+   "answer": 0,
+   "explain": "Each difference is squared.",
+   "topic": "Chroma"
+  },
+  {
+   "q": "Distance between equal colours?",
+   "options": [
+    "1",
+    "255",
+    "100",
+    "0"
+   ],
+   "answer": 3,
+   "explain": "All differences are zero.",
+   "topic": "Chroma"
+  },
+  {
+   "q": "A larger threshold replaces?",
+   "options": [
+    "Fewer pixels",
+    "More pixels",
+    "No pixels",
+    "Only one pixel"
+   ],
+   "answer": 1,
+   "explain": "More colours count as close.",
+   "topic": "Chroma"
+  },
+  {
+   "q": "Which module gives sqrt?",
+   "options": [
+    "random",
+    "string",
+    "math",
+    "time"
+   ],
+   "answer": 2,
+   "explain": "sqrt is in math.",
+   "topic": "Chroma"
+  },
+  {
+   "q": "To hide data, first make all red values?",
+   "options": [
+    "Even",
+    "Odd",
+    "Zero",
+    "255"
+   ],
+   "answer": 0,
+   "explain": "Then 1 can mark a pixel.",
+   "topic": "Hiding"
+  },
+  {
+   "q": "A hidden black pixel makes red?",
+   "options": [
+    "Even",
+    "Odd",
+    "Zero",
+    "Doubled"
+   ],
+   "answer": 1,
+   "explain": "1 is added to an even value.",
+   "topic": "Hiding"
+  },
+  {
+   "q": "Decoding: odd red means?",
+   "options": [
+    "White",
+    "Red",
+    "Black",
+    "Blue"
+   ],
+   "answer": 2,
+   "explain": "Odd marks the secret pixel.",
+   "topic": "Hiding"
+  },
+  {
+   "q": "How much can a red value change?",
+   "options": [
+    "1",
+    "10",
+    "128",
+    "255"
+   ],
+   "answer": 0,
+   "explain": "It is invisible to the eye.",
+   "topic": "Hiding"
+  },
+  {
+   "q": "Why not save hidden data as JPEG?",
+   "options": [
+    "JPEG files cannot store colours",
+    "JPEG cannot open",
+    "Compression alters values",
+    "JPEG is only text"
+   ],
+   "answer": 2,
+   "explain": "Lossy saving destroys the bits.",
+   "topic": "Hiding"
+  },
+  {
+   "q": "A pixel value is stored as a?",
+   "options": [
+    "String",
+    "Tuple",
+    "Dictionary",
+    "Set"
+   ],
+   "answer": 1,
+   "explain": "(r, g, b).",
+   "topic": "Pixels"
+  },
+  {
+   "q": "r, g, b = p is called?",
+   "options": [
+    "Concatenating",
+    "Looping",
+    "Joining",
+    "Unpacking"
+   ],
+   "answer": 3,
+   "explain": "The tuple is split into names.",
+   "topic": "Pixels"
+  },
+  {
+   "q": "Which is a medium grey?",
+   "options": [
+    "(255, 255, 255)",
+    "(0, 128, 0)",
+    "(128, 0, 0)",
+    "(128, 128, 128)"
+   ],
+   "answer": 3,
+   "explain": "Equal channels make grey.",
+   "topic": "Colour"
+  },
+  {
+   "q": "The outer loop in black_white goes over?",
+   "options": [
+    "Colours",
+    "Rows (y)",
+    "Files",
+    "Thresholds"
+   ],
+   "answer": 1,
+   "explain": "y is the outer variable.",
+   "topic": "Loops"
+  }
+ ]
+}

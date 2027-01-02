@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch6-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 6 Practice: Recursion, searching and sorting",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "What is recursion?",
+   "options": [
+    "A loop that calls a list once",
+    "A file read twice",
+    "Two functions alike",
+    "A function calling itself"
+   ],
+   "answer": 3,
+   "explain": "The function reuses itself.",
+   "topic": "Recursion"
+  },
+  {
+   "q": "What stops recursion?",
+   "options": [
+    "The first print",
+    "The last import",
+    "A global name",
+    "The base case"
+   ],
+   "answer": 3,
+   "explain": "It returns without calling again.",
+   "topic": "Recursion"
+  },
+  {
+   "q": "Without a base case you get?",
+   "options": [
+    "A result that is always zero exactly",
+    "An empty list",
+    "An error from endless calls",
+    "The value zero"
+   ],
+   "answer": 2,
+   "explain": "Calls never stop until Python gives up.",
+   "topic": "Recursion"
+  },
+  {
+   "q": "What is factorial(3)?",
+   "options": [
+    "6",
+    "3",
+    "9",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "3 × 2 × 1.",
+   "topic": "Factorial"
+  },
+  {
+   "q": "What is factorial(1)?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "It is the base case.",
+   "topic": "Factorial"
+  },
+  {
+   "q": "What is factorial(4)?",
+   "options": [
+    "10",
+    "16",
+    "12",
+    "24"
+   ],
+   "answer": 3,
+   "explain": "4 × 6.",
+   "topic": "Factorial"
+  },
+  {
+   "q": "Which is a palindrome?",
+   "options": [
+    "moon",
+    "nose",
+    "node",
+    "noon"
+   ],
+   "answer": 3,
+   "explain": "It reads the same backwards.",
+   "topic": "Palindrome"
+  },
+  {
+   "q": "is_palindrome compares which letters first?",
+   "options": [
+    "First and second",
+    "Middle two",
+    "Last two",
+    "First and last"
+   ],
+   "answer": 3,
+   "explain": "s[0] and s[-1].",
+   "topic": "Palindrome"
+  },
+  {
+   "q": "What is s[1:-1] for \"level\"?",
+   "options": [
+    "leve",
+    "eve",
+    "evel",
+    "v"
+   ],
+   "answer": 1,
+   "explain": "Both end letters are removed.",
+   "topic": "Palindrome"
+  },
+  {
+   "q": "fib(0)=fib(1)=1. What is fib(4)?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "1, 1, 2, 3, 5.",
+   "topic": "Fibonacci"
+  },
+  {
+   "q": "fib(5)?",
+   "options": [
+    "8",
+    "5",
+    "13",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "5 + 3.",
+   "topic": "Fibonacci"
+  },
+  {
+   "q": "Why is plain recursive fib slow?",
+   "options": [
+    "It opens files again",
+    "It recomputes values",
+    "It sorts first",
+    "It reads files"
+   ],
+   "answer": 1,
+   "explain": "The same calls repeat.",
+   "topic": "Fibonacci"
+  },
+  {
+   "q": "Worst case of sequential search?",
+   "options": [
+    "1 comparison",
+    "n comparisons",
+    "log n comparisons",
+    "n squared"
+   ],
+   "answer": 1,
+   "explain": "Every item may be checked.",
+   "topic": "Search"
+  },
+  {
+   "q": "Binary search requires?",
+   "options": [
+    "A set of items",
+    "An even length",
+    "A sorted list",
+    "Only integers"
+   ],
+   "answer": 2,
+   "explain": "Order lets it discard half.",
+   "topic": "Search"
+  },
+  {
+   "q": "Each binary search step removes about?",
+   "options": [
+    "One item",
+    "Only one single item",
+    "Two items",
+    "Half the range"
+   ],
+   "answer": 3,
+   "explain": "It compares with the middle.",
+   "topic": "Search"
+  },
+  {
+   "q": "Steps for a million sorted items?",
+   "options": [
+    "About 20",
+    "About 1000",
+    "About 500000",
+    "About 2"
+   ],
+   "answer": 0,
+   "explain": "log2 of a million is about 20.",
+   "topic": "Search"
+  },
+  {
+   "q": "[1,2,6,8,11,17,23]: first middle value?",
+   "options": [
+    "8",
+    "6",
+    "11",
+    "17"
+   ],
+   "answer": 0,
+   "explain": "Index 3.",
+   "topic": "Search"
+  },
+  {
+   "q": "Searching that list for 19, second value checked?",
+   "options": [
+    "17",
+    "11",
+    "23",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "The right half is 11, 17, 23.",
+   "topic": "Search"
+  },
+  {
+   "q": "low > high means?",
+   "options": [
+    "Found at low",
+    "Found at high",
+    "Not found",
+    "List unsorted"
+   ],
+   "answer": 2,
+   "explain": "The range is empty.",
+   "topic": "Search"
+  },
+  {
+   "q": "What is (0 + 6) // 2?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "Floor of 3.",
+   "topic": "Search"
+  },
+  {
+   "q": "Selection sort places first the?",
+   "options": [
+    "Equal items at the end",
+    "Middle item",
+    "Smallest item",
+    "Last item"
+   ],
+   "answer": 2,
+   "explain": "It selects the minimum.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "Bubble sort swaps?",
+   "options": [
+    "First and last only",
+    "Neighbouring items",
+    "Random items",
+    "Equal items only"
+   ],
+   "answer": 1,
+   "explain": "Adjacent pairs are compared.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "Comparisons in selection sort grow like?",
+   "options": [
+    "n",
+    "n divided by two",
+    "n squared",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "About n(n-1)/2.",
+   "topic": "Cost"
+  },
+  {
+   "q": "Selection sort comparisons for 5 items?",
+   "options": [
+    "5",
+    "20",
+    "25",
+    "10"
+   ],
+   "answer": 3,
+   "explain": "4+3+2+1.",
+   "topic": "Cost"
+  },
+  {
+   "q": "Merge sort cost?",
+   "options": [
+    "O(n squared)",
+    "O(n)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "explain": "log n levels of n work.",
+   "topic": "Cost"
+  },
+  {
+   "q": "Merge sort's base case is a list of length?",
+   "options": [
+    "2 or 3",
+    "Exactly 10",
+    "0 or 1",
+    "Any even number"
+   ],
+   "answer": 2,
+   "explain": "Such lists are sorted.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "merge([3,8],[1,5]) gives?",
+   "options": [
+    "[3,8,1,5]",
+    "[1,3,5,8]",
+    "[1,5,3,8]",
+    "[8,5,3,1]"
+   ],
+   "answer": 1,
+   "explain": "Take the smaller front item.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "First item taken from [2,6] and [1,7]?",
+   "options": [
+    "1",
+    "2",
+    "6",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "It is the smaller front.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "After one list is empty, merge?",
+   "options": [
+    "Appends the rest",
+    "Starts again",
+    "Sorts them in random order",
+    "Sorts randomly"
+   ],
+   "answer": 0,
+   "explain": "The rest is already sorted.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "Levels of halving for 8 items?",
+   "options": [
+    "4",
+    "8",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "8, 4, 2, 1.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "Merge sort is an example of?",
+   "options": [
+    "Dynamic programming only",
+    "Divide and conquer",
+    "Global state",
+    "Aliasing"
+   ],
+   "answer": 1,
+   "explain": "Split, solve, combine.",
+   "topic": "Strategy"
+  },
+  {
+   "q": "Python's built-in sort uses?",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Timsort",
+    "Binary search"
+   ],
+   "answer": 2,
+   "explain": "It is related to merge sort.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "Which is faster on large lists?",
+   "options": [
+    "Bubble sort",
+    "Merge sort",
+    "Selection sort",
+    "Both are equal"
+   ],
+   "answer": 1,
+   "explain": "n log n beats n squared.",
+   "topic": "Cost"
+  },
+  {
+   "q": "L[a], L[b] = L[b], L[a] does?",
+   "options": [
+    "Copies one item",
+    "Deletes two items",
+    "Swaps two items",
+    "Sorts the list"
+   ],
+   "answer": 2,
+   "explain": "Both are assigned together.",
+   "topic": "Sorting"
+  },
+  {
+   "q": "Where do recursive calls go?",
+   "options": [
+    "Away from the base case",
+    "Toward the base case",
+    "To a random case",
+    "To the caller only"
+   ],
+   "answer": 1,
+   "explain": "Problems must shrink.",
+   "topic": "Recursion"
+  },
+  {
+   "q": "In binary search, L[mid] < q means search?",
+   "options": [
+    "Neither half at all",
+    "Both halves",
+    "Nothing more",
+    "The right half"
+   ],
+   "answer": 3,
+   "explain": "Larger values are to the right.",
+   "topic": "Search"
+  },
+  {
+   "q": "In binary search, L[mid] > q means search?",
+   "options": [
+    "The right half",
+    "The left half",
+    "Both halves",
+    "Only mid"
+   ],
+   "answer": 1,
+   "explain": "Smaller values are to the left.",
+   "topic": "Search"
+  },
+  {
+   "q": "merge_sort returns L[:] in the base case to?",
+   "options": [
+    "Sort the list one more time",
+    "Sort it again",
+    "Reverse it",
+    "Give back a copy"
+   ],
+   "answer": 3,
+   "explain": "A new list is returned.",
+   "topic": "Merge sort"
+  },
+  {
+   "q": "n log2 n for n = 8?",
+   "options": [
+    "24",
+    "8",
+    "64",
+    "11"
+   ],
+   "answer": 0,
+   "explain": "8 × 3.",
+   "topic": "Cost"
+  },
+  {
+   "q": "A key function in sorting decides?",
+   "options": [
+    "What is compared",
+    "How long to wait",
+    "Which file opens",
+    "The list length"
+   ],
+   "answer": 0,
+   "explain": "Items are ordered by its result.",
+   "topic": "Sorting"
+  }
+ ]
+}

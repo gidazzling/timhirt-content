@@ -1,0 +1,491 @@
+{
+ "id": "astu-itc-ch2-practice",
+ "kind": "exam",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 2 Practice: cs1robots",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "minutes": 40,
+ "questions": [
+  {
+   "q": "Which roads are vertical?",
+   "options": [
+    "Streets",
+    "Avenues",
+    "Walls",
+    "Beepers"
+   ],
+   "answer": 1,
+   "explain": "Avenues run up and down.",
+   "topic": "World"
+  },
+  {
+   "q": "Which way does a new Robot() face?",
+   "options": [
+    "West",
+    "North",
+    "South",
+    "East"
+   ],
+   "answer": 3,
+   "explain": "The default orientation is east.",
+   "topic": "World"
+  },
+  {
+   "q": "Which command creates an empty world?",
+   "options": [
+    "create_world()",
+    "new_world()",
+    "initialize_world()",
+    "make_world()"
+   ],
+   "answer": 0,
+   "explain": "create_world builds the grid.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which loads a saved world?",
+   "options": [
+    "open_world()",
+    "create_world()",
+    "save_world()",
+    "load_world()"
+   ],
+   "answer": 3,
+   "explain": "load_world reads a world file.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which saves an edited world?",
+   "options": [
+    "keep_world()",
+    "store_world()",
+    "edit_world()",
+    "save_world()"
+   ],
+   "answer": 3,
+   "explain": "save_world writes the file.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which lets you edit with the mouse?",
+   "options": [
+    "draw_world()",
+    "mouse_world()",
+    "edit_world()",
+    "paint_world()"
+   ],
+   "answer": 2,
+   "explain": "edit_world makes the world editable.",
+   "topic": "Setup"
+  },
+  {
+   "q": "How do you finish editing?",
+   "options": [
+    "Press Escape",
+    "Click Close",
+    "Press Return",
+    "Type quit"
+   ],
+   "answer": 2,
+   "explain": "The Return key ends editing.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which makes a robot with 5 beepers?",
+   "options": [
+    "Robot(carry=5)",
+    "Robot(beepers=5)",
+    "Robot(bag=5)",
+    "Robot(backpack=5)"
+   ],
+   "answer": 1,
+   "explain": "The beepers argument fills the pocket.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which call draws a blue path?",
+   "options": [
+    "set_trace(\"blue\")",
+    "set_line(\"blue\")",
+    "trace_on(\"blue\")",
+    "draw_path(\"blue\")"
+   ],
+   "answer": 0,
+   "explain": "set_trace records the path.",
+   "topic": "Setup"
+  },
+  {
+   "q": "What does set_pause(2) set?",
+   "options": [
+    "The number of steps",
+    "The speed of turning only",
+    "The number of robots",
+    "The wait between actions"
+   ],
+   "answer": 3,
+   "explain": "The robot waits that many seconds.",
+   "topic": "Setup"
+  },
+  {
+   "q": "Which moves Hubo one step?",
+   "options": [
+    "hubo.step()",
+    "hubo.go()",
+    "move(hubo.1)",
+    "hubo.move()"
+   ],
+   "answer": 3,
+   "explain": "move is a robot method.",
+   "topic": "Commands"
+  },
+  {
+   "q": "What happens with hubo.Move()?",
+   "options": [
+    "An error occurs",
+    "It moves once",
+    "A warning appears",
+    "It is ignored"
+   ],
+   "answer": 0,
+   "explain": "Python is case-sensitive.",
+   "topic": "Errors"
+  },
+  {
+   "q": "Which turn is built in?",
+   "options": [
+    "Left",
+    "Right",
+    "Back",
+    "None of the sides"
+   ],
+   "answer": 0,
+   "explain": "Only turn_left exists.",
+   "topic": "Commands"
+  },
+  {
+   "q": "How many left turns make a right turn?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "270 degrees left equals 90 right.",
+   "topic": "Functions"
+  },
+  {
+   "q": "How many left turns turn Hubo around?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "Two turns make 180 degrees.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What if Hubo walks into a wall?",
+   "options": [
+    "He walks around it",
+    "He turns around",
+    "The program stops",
+    "He waits there"
+   ],
+   "answer": 2,
+   "explain": "Hitting a wall is an error.",
+   "topic": "Errors"
+  },
+  {
+   "q": "What if there is no beeper to pick?",
+   "options": [
+    "Nothing happens",
+    "One is created",
+    "An error occurs",
+    "He moves on"
+   ],
+   "answer": 2,
+   "explain": "Picking requires a beeper.",
+   "topic": "Beepers"
+  },
+  {
+   "q": "What does on_beeper() return?",
+   "options": [
+    "A number",
+    "A list of beepers",
+    "A colour",
+    "True or False"
+   ],
+   "answer": 3,
+   "explain": "It is a yes-or-no test.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "Which picks every beeper on a spot?",
+   "options": [
+    "if hubo.on_beeper()",
+    "for hubo.on_beeper()",
+    "repeat hubo.on_beeper()",
+    "while hubo.on_beeper()"
+   ],
+   "answer": 3,
+   "explain": "while repeats until none remain.",
+   "topic": "Loops"
+  },
+  {
+   "q": "How do you plant only on empty spots?",
+   "options": [
+    "if not hubo.on_beeper()",
+    "if hubo.on_beeper()",
+    "if never hubo.on_beeper()",
+    "if hubo.not_beeper()"
+   ],
+   "answer": 0,
+   "explain": "not reverses the test.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "Which tests for beepers in the pocket?",
+   "options": [
+    "on_beeper()",
+    "carries_beepers()",
+    "has_pocket()",
+    "count_all_beepers()"
+   ],
+   "answer": 1,
+   "explain": "carries_beepers checks what Hubo holds.",
+   "topic": "Beepers"
+  },
+  {
+   "q": "Which tests for a wall ahead?",
+   "options": [
+    "front_is_clear()",
+    "is_a_wall_ahead()",
+    "can_see()",
+    "is_front()"
+   ],
+   "answer": 0,
+   "explain": "It is True when the way is free.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "Which is a compass test?",
+   "options": [
+    "compass_reading()",
+    "compass()",
+    "direction()",
+    "facing_north()"
+   ],
+   "answer": 3,
+   "explain": "The robot can test for north.",
+   "topic": "Conditions"
+  },
+  {
+   "q": "Which is NOT built in?",
+   "options": [
+    "turn_left()",
+    "move()",
+    "turn_right()",
+    "drop_beeper()"
+   ],
+   "answer": 2,
+   "explain": "You define turn_right yourself.",
+   "topic": "Commands"
+  },
+  {
+   "q": "Which keyword defines a new command?",
+   "options": [
+    "new",
+    "def",
+    "robot",
+    "command"
+   ],
+   "answer": 1,
+   "explain": "Functions start with def.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What shows a function body?",
+   "options": [
+    "Parentheses",
+    "Indentation",
+    "Capitals",
+    "Quotes"
+   ],
+   "answer": 1,
+   "explain": "Indented lines belong to the block.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What is top-down design?",
+   "options": [
+    "Write all the code before planning",
+    "Use one long list of moves",
+    "Split a big task into small ones",
+    "Always start at the top street"
+   ],
+   "answer": 2,
+   "explain": "Plan first, then solve each part.",
+   "topic": "Design"
+  },
+  {
+   "q": "How many stairs in the newspaper task?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "Hubo climbs four stairs.",
+   "topic": "Design"
+  },
+  {
+   "q": "Why loop with while in hurdle races?",
+   "options": [
+    "It runs faster",
+    "Race lengths differ",
+    "for cannot call functions",
+    "Walls need while"
+   ],
+   "answer": 1,
+   "explain": "The finish is a beeper at an unknown distance.",
+   "topic": "Loops"
+  },
+  {
+   "q": "What marks the race finish?",
+   "options": [
+    "A beeper",
+    "A wall",
+    "A trace",
+    "A second robot"
+   ],
+   "answer": 0,
+   "explain": "Hubo stops when on it.",
+   "topic": "Loops"
+  },
+  {
+   "q": "for i in range(4) with 2 moves and a left turn draws?",
+   "options": [
+    "A line",
+    "A square",
+    "A triangle",
+    "A circle"
+   ],
+   "answer": 1,
+   "explain": "Four equal sides and four turns.",
+   "topic": "Loops"
+  },
+  {
+   "q": "Which side does the wall follower keep the wall on?",
+   "options": [
+    "Right",
+    "Left",
+    "Front",
+    "Back"
+   ],
+   "answer": 0,
+   "explain": "It checks the right side first.",
+   "topic": "Algorithms"
+  },
+  {
+   "q": "Why drop a beeper before going round the world?",
+   "options": [
+    "To count steps",
+    "To count the beepers",
+    "To turn faster",
+    "To mark the start"
+   ],
+   "answer": 3,
+   "explain": "Finding it again means a full circuit.",
+   "topic": "Algorithms"
+  },
+  {
+   "q": "Why move once before the main loop?",
+   "options": [
+    "To choose a random direction",
+    "To reach a wall",
+    "To leave the start beeper",
+    "To face north"
+   ],
+   "answer": 2,
+   "explain": "Otherwise the loop ends at once.",
+   "topic": "Algorithms"
+  },
+  {
+   "q": "After turning right in wall following, what next?",
+   "options": [
+    "Turn left",
+    "Drop a beeper",
+    "Move",
+    "Stop"
+   ],
+   "answer": 2,
+   "explain": "Without moving he may spin forever.",
+   "topic": "Algorithms"
+  },
+  {
+   "q": "Two robots named hubo and ami need what?",
+   "options": [
+    "Two Robot() calls",
+    "One Robot(2) call",
+    "Two worlds",
+    "Two files"
+   ],
+   "answer": 0,
+   "explain": "Each call makes a new object.",
+   "topic": "Objects"
+  },
+  {
+   "q": "After ami = hubo, how many robots exist?",
+   "options": [
+    "Two",
+    "Zero",
+    "Three",
+    "One"
+   ],
+   "answer": 3,
+   "explain": "Both names refer to one object.",
+   "topic": "Objects"
+  },
+  {
+   "q": "In def turn_right(robot), robot is a?",
+   "options": [
+    "Module",
+    "Parameter",
+    "Return value",
+    "Beeper"
+   ],
+   "answer": 1,
+   "explain": "It receives the robot passed in.",
+   "topic": "Functions"
+  },
+  {
+   "q": "What does diagonal movement require?",
+   "options": [
+    "A jump_diagonally() call",
+    "Several moves and turns",
+    "A turn_half() call",
+    "A faster robot"
+   ],
+   "answer": 1,
+   "explain": "Hubo only moves along the grid.",
+   "topic": "Commands"
+  },
+  {
+   "q": "Which reads a condition backwards?",
+   "options": [
+    "not",
+    "and",
+    "or",
+    "else"
+   ],
+   "answer": 0,
+   "explain": "not flips True and False.",
+   "topic": "Conditions"
+  }
+ ]
+}

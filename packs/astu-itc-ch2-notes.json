@@ -1,0 +1,319 @@
+{
+ "id": "astu-itc-ch2-notes",
+ "kind": "notes",
+ "version": 1,
+ "title": "Introduction to Computing · Ch 2 Notes: cs1robots",
+ "subject": "Introduction to Computing",
+ "category": "ASTU · Introduction to Computing",
+ "chapters": [
+  {
+   "title": "2.1 Overview",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The robot Hubo lives in a grid. Avenues run vertically (counted left to right) and streets run horizontally (counted bottom to top). It can only move, turn left, pick up a beeper and put one down. Everything else you build yourself."
+    },
+    {
+     "t": "p",
+     "x": "Why a robot? You can *see* each instruction happen, so mistakes are easy to spot."
+    }
+   ]
+  },
+  {
+   "title": "2.2 The first program",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "from cs1robots import *\n\ncreate_world(avenues=10, streets=10)\nhubo = Robot()            # avenue 1, street 1, facing east\nhubo.set_trace(\"blue\")    # draw the path\nhubo.set_pause(0.5)       # seconds to wait between actions\n\nfor i in range(4):        # walk a 2 x 2 square\n    hubo.move()\n    hubo.move()\n    hubo.turn_left()"
+    },
+    {
+     "t": "p",
+     "x": "Line by line:"
+    },
+    {
+     "t": "list",
+     "x": [
+      "from cs1robots import * brings in the robot tools.",
+      "create_world(...) builds the grid.",
+      "hubo = Robot() creates a robot and names it hubo.",
+      "The loop repeats its three indented lines 4 times: one side of the square (2 steps), then a turn."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2.3 Command reference",
+   "blocks": [
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Command",
+       "What it does"
+      ],
+      [
+       "create_world()",
+       "Make an empty world"
+      ],
+      [
+       "load_world(\"worlds/hurdles1.wld\")",
+       "Load a world file (use instead of create_world)"
+      ],
+      [
+       "edit_world(), save_world(\"my.wld\")",
+       "Edit a world by mouse (press Return when done), then save it"
+      ],
+      [
+       "Robot(beepers=5)",
+       "Robot that carries 5 beepers"
+      ],
+      [
+       "Robot(\"blue\", orientation=\"W\", avenue=3, street=5)",
+       "Choose colour and starting state"
+      ],
+      [
+       "move(), turn_left()",
+       "One step forward, turn 90° left"
+      ],
+      [
+       "pick_beeper(), drop_beeper()",
+       "Error if there is none to pick or drop"
+      ],
+      [
+       "on_beeper(), carries_beepers()",
+       "Test for a beeper here, or in the pocket"
+      ],
+      [
+       "front_is_clear(), left_is_clear(), right_is_clear()",
+       "Test for walls"
+      ],
+      [
+       "facing_north()",
+       "Compass test"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Robot commands are methods: write them after the robot’s name, as in hubo.move(). Hitting a wall stops the program."
+    }
+   ]
+  },
+  {
+   "title": "2.4 Your own commands",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "def turn_right():\n    for i in range(3):\n        hubo.turn_left()\n\ndef turn_around():\n    for i in range(2):\n        hubo.turn_left()"
+    }
+   ]
+  },
+  {
+   "title": "2.5 Top-down design: newspaper delivery",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "World newspaper.wld has four stairs. Write the plan first, then each function. Create Hubo with Robot(beepers=1)."
+    },
+    {
+     "t": "example",
+     "x": "def climb_up_one_stair():\n    hubo.turn_left()\n    hubo.move()\n    turn_right()\n    hubo.move()\n    hubo.move()\n\ndef climb_down_one_stair():\n    hubo.move()\n    hubo.move()\n    hubo.turn_left()\n    hubo.move()\n    turn_right()\n\nfor i in range(4):\n    climb_up_one_stair()\nhubo.drop_beeper()\nturn_around()\nfor i in range(4):\n    climb_down_one_stair()"
+    }
+   ]
+  },
+  {
+   "title": "2.6 Sensing and deciding",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "pick_beeper() fails where there is no beeper, so test first. A while loop also handles piles of several."
+    },
+    {
+     "t": "example",
+     "x": "def pick_all():\n    while hubo.on_beeper():\n        hubo.pick_beeper()\n\ndef move_and_pick():\n    hubo.move()\n    pick_all()"
+    },
+    {
+     "t": "p",
+     "x": "What is going on here? A beeper is like a coin on the floor. Hubo must look before picking it up."
+    },
+    {
+     "t": "list",
+     "x": [
+      "hubo.on_beeper() asks a question, and the answer is True or False.",
+      "while hubo.on_beeper(): means “as long as there is still a beeper here, pick one up”.",
+      "With 3 beepers, Hubo picks 3 times. With none, he does nothing, so there is no error.",
+      "move_and_pick() takes one step and then clears that spot."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "To plant only where a spot is empty: if not hubo.on_beeper(): hubo.drop_beeper()."
+    },
+    {
+     "t": "p",
+     "x": "Indentation changes meaning. A drop_beeper() indented under else runs only when Hubo turns. Aligned with if, it runs on every call. Aligned with def, it is outside the function."
+    }
+   ]
+  },
+  {
+   "title": "2.7 Hurdle races of any length",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The finish line is a beeper. A while loop removes the need to guess the race length."
+    },
+    {
+     "t": "example",
+     "x": "def jump_one_hurdle():\n    hubo.turn_left()\n    hubo.move()\n    turn_right()\n    hubo.move()\n    turn_right()\n    hubo.move()\n    hubo.turn_left()\n\nwhile not hubo.on_beeper():\n    if hubo.front_is_clear():\n        hubo.move()\n    else:\n        jump_one_hurdle()"
+    }
+   ]
+  },
+  {
+   "title": "2.8 Following the wall",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Keep the wall on your right. This goes around a world, runs uneven hurdles and solves simple mazes."
+    },
+    {
+     "t": "example",
+     "x": "def mark_start_and_move():\n    hubo.drop_beeper()\n    while not hubo.front_is_clear():\n        hubo.turn_left()\n    hubo.move()\n\ndef follow_right_wall():\n    if hubo.right_is_clear():\n        turn_right()\n        hubo.move()\n    elif hubo.front_is_clear():\n        hubo.move()\n    else:\n        hubo.turn_left()\n\nmark_start_and_move()\nwhile not hubo.on_beeper():\n    follow_right_wall()"
+    },
+    {
+     "t": "p",
+     "x": "Why each detail matters: without the first move() the loop ends at once. Without moving after turn_right(), Hubo can spin forever. The while before the first move handles a start facing a wall."
+    }
+   ]
+  },
+  {
+   "title": "2.9 Two robots and parameters",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "hubo = Robot(\"light_blue\")\nami = Robot(\"green\")\n\ndef turn_right(robot):       # works for any robot\n    for i in range(3):\n        robot.turn_left()\n\nturn_right(hubo)\nturn_right(ami)"
+    },
+    {
+     "t": "p",
+     "x": "If you write ami = hubo, there is still only one robot with two names."
+    }
+   ]
+  },
+  {
+   "title": "2.10 Harvest (also piles of carrots)",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "For the 6 × 6 field in harvest1.wld, harvest3.wld and harvest4.wld. Hubo starts at (1, 1) facing east."
+    },
+    {
+     "t": "example",
+     "x": "def move_and_pick():\n    hubo.move()\n    pick_all()\n\ndef row(steps):\n    for i in range(steps):\n        move_and_pick()\n\nrow(6)\nfor i in range(5):\n    turn = hubo.turn_left if i % 2 == 0 else turn_right\n    turn()\n    move_and_pick()\n    turn()\n    row(5)"
+    }
+   ]
+  },
+  {
+   "title": "2.11 ZigZag for an empty world of any size",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Hubo goes up and down the avenues."
+    },
+    {
+     "t": "example",
+     "x": "hubo.turn_left()\nwhile True:\n    while hubo.front_is_clear():\n        hubo.move()\n    turn = turn_right if hubo.facing_north() else hubo.turn_left\n    turn()\n    if not hubo.front_is_clear():\n        break                 # that was the last avenue\n    hubo.move()\n    turn()"
+    }
+   ]
+  },
+  {
+   "title": "2.12 Clean the driveway",
+   "blocks": [
+    {
+     "t": "example",
+     "x": "while hubo.front_is_clear():\n    hubo.move()\n    pick_all()\nturn_around()\nwhile hubo.front_is_clear():\n    hubo.move()\nturn_right()                  # now facing north\nhubo.move()\nwhile hubo.carries_beepers():\n    hubo.drop_beeper()\nturn_around()\nhubo.move()\nhubo.turn_left()              # facing east again"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "f": "What are avenues?",
+   "b": "Vertical roads in the robot world"
+  },
+  {
+   "f": "What are streets?",
+   "b": "Horizontal roads in the robot world"
+  },
+  {
+   "f": "Where does Robot() start?",
+   "b": "Avenue 1, street 1, facing east"
+  },
+  {
+   "f": "Command to move one step?",
+   "b": "hubo.move()"
+  },
+  {
+   "f": "Command to turn?",
+   "b": "hubo.turn_left()"
+  },
+  {
+   "f": "How to turn right?",
+   "b": "Turn left three times"
+  },
+  {
+   "f": "How to turn around?",
+   "b": "Turn left twice"
+  },
+  {
+   "f": "Make an empty world?",
+   "b": "create_world()"
+  },
+  {
+   "f": "Load a world file?",
+   "b": "load_world(\"file.wld\")"
+  },
+  {
+   "f": "Draw the robot's path?",
+   "b": "hubo.set_trace(\"blue\")"
+  },
+  {
+   "f": "Slow the robot down?",
+   "b": "hubo.set_pause(seconds)"
+  },
+  {
+   "f": "Pick up a beeper?",
+   "b": "hubo.pick_beeper()"
+  },
+  {
+   "f": "Put down a beeper?",
+   "b": "hubo.drop_beeper()"
+  },
+  {
+   "f": "Is there a beeper here?",
+   "b": "hubo.on_beeper()"
+  },
+  {
+   "f": "Is Hubo carrying any?",
+   "b": "hubo.carries_beepers()"
+  },
+  {
+   "f": "Wall test ahead?",
+   "b": "hubo.front_is_clear()"
+  },
+  {
+   "f": "Compass test?",
+   "b": "hubo.facing_north()"
+  },
+  {
+   "f": "What is top-down design?",
+   "b": "Splitting a problem into smaller ones"
+  },
+  {
+   "f": "Why use while for hurdles?",
+   "b": "The race length is unknown"
+  },
+  {
+   "f": "What does right-wall following need?",
+   "b": "A test of the right side first"
+  }
+ ]
+}
